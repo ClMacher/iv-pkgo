@@ -31,6 +31,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Un push directo a develop no pasa por el CI de los PR.
+      - name: Test
+        run: npm test
+
       - name: Build
         run: npm run build
 
