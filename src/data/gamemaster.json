@@ -1,5 +1,5 @@
 {
-    "timestamp": "2026-10-10 00:17:18",
+    "timestamp": "2026-12-03 14:55:11",
     "id": "gamemaster",
     "title": "Default",
     "settings": {
@@ -54,7 +54,7 @@
             "exclude": [
                 {
                     "filterType": "id",
-                    "values": ["rayquaza_mega", "groudon_primal", "kyogre_primal", "metagross_mega", "heracross_mega", "delphox_mega", "dragonite_mega", "tyranitar_mega", "salamence_mega", "garchomp_mega", "mewtwo_mega_y", "mewtwo_mega_x", "gyarados_mega", "greninja_mega", "chesnaught_mega", "charizard_mega_y", "swampert_mega", "latios_mega", "latias_mega", "kyogre", "xerneas", "yveltal", "palkia_origin"]
+                    "values": ["rayquaza_mega", "groudon_primal", "kyogre_primal", "metagross_mega", "heracross_mega", "delphox_mega", "dragonite_mega", "tyranitar_mega", "salamence_mega", "garchomp_mega", "mewtwo_mega_y", "mewtwo_mega_x", "gyarados_mega", "greninja_mega", "chesnaught_mega", "charizard_mega_y", "swampert_mega", "latios_mega", "latias_mega", "gallade_mega", "gengar_mega", "aggron_mega", "kyogre", "xerneas", "yveltal", "palkia_origin", "ursaluna", "marshadow", "lugia", "kyurem_white", "groudon", "reshiram", "lunala", "zacian_crowned_sword", "eternatus", "palkia", "necrozma_dawn_wings", "metagross", "zamazenta_crowned_shield", "zygarde_complete", "dialga_origin", "landorus_therian", "keldeo_resolute", "keldeo_ordinary"]
                 }
             ]
         },
@@ -114,7 +114,7 @@
                 },
                 {
                     "filterType": "id",
-                    "values": ["mimikyu"]
+                    "values": ["mimikyu", "minior_core", "minior_meteor"]
                 }
             ]
         },
@@ -245,6 +245,44 @@
             "exclude": []
         },
         {
+            "name": "fable",
+            "title": "Fable Cup",
+            "link": "https://devon.gg/",
+            "include": [
+                {
+                    "filterType": "type",
+                    "name": "Type",
+                    "values": ["fairy", "ghost", "grass", "water"]
+                },
+                {
+                    "filterType": "id",
+                    "name": "Species",
+                    "values": ["cetitan", "dustox", "flamigo", "glalie", "glalie_shadow", "orbeetle", "piloswine", "piloswine_shadow", "qwilfish", "qwilfish_shadow", "qwilfish_hisuian", "venomoth", "venomoth_shadow"]
+                }
+            ],
+            "exclude": [
+                {
+                    "filterType": "type",
+                    "name": "Type",
+                    "values": ["dark", "fire", "flying", "poison", "steel"]
+                },
+                {
+                    "filterType": "tag",
+                    "name": "Tag",
+                    "values": ["mega"]
+                },
+                {
+                    "filterType": "id",
+                    "name": "Species",
+                    "values": ["abomasnow", "araquanid", "carbink", "clefable", "corsola_galarian", "dusclops", "gourgeist_average", "gourgeist_large", "gourgeist_small", "gourgeist_super", "lanturn", "mimikyu", "ninetales_alolan", "swadloon", "wigglytuff"]
+                }
+            ],
+            "overrides": [],
+            "league": 1500,
+            "useDefaultMovesets": 1,
+            "excludeLowPokemon": 1
+        },
+        {
             "name": "fantasy",
             "title": "Fantasy Cup",
             "include": [
@@ -303,6 +341,19 @@
             ]
         },
         {
+            "name": "halloweenmega",
+            "title": "Mega Halloween Cup",
+            "include": [
+                {
+                    "filterType": "type",
+                    "values": ["poison", "ghost", "bug", "dark", "fairy"]
+                }
+            ],
+            "exclude": [],
+            "partySize": 3,
+            "presetOnly": true
+        },
+        {
             "name": "laic2027",
             "title": "LAIC 2027 Championship Series Cup",
             "link": "https://laic.gg/competitor_info/pokemon_go/",
@@ -313,7 +364,7 @@
                 },
                 {
                     "filterType": "id",
-                    "values": ["dragonite_mega", "gyarados_mega", "raichu_mega_x", "raichu_mega_y", "scizor_mega", "mawile_mega", "greninja_mega", "swampert_mega", "abomasnow_mega", "altaria_mega", "latias_mega", "chesnaught_mega", "starmie_mega", "victreebel_mega", "venusaur_mega", "steelix_mega", "salamence_mega", "gallade_mega", "blaziken_mega", "ampharos_mega", "slowbro_mega", "tyranitar_mega", "lucario_mega", "latios_mega", "charizard_mega_x", "charizard_mega_y", "medicham_mega", "skarmory_mega", "heracross_mega", "falinks_mega", "garchomp_mega", "pidgeot_mega", "blastoise_mega", "sceptile_mega", "delphox_mega", "glalie_mega", "gengar_mega", "aggron_mega", "lopunny_mega", "kangaskhan_mega", "aerodactyl_mega", "sharpedo_mega", "pinsir_mega", "beedrill_mega", "absol_mega", "alakazam_mega", "diancie_mega", "houndoom_mega", "audino_mega", "malamar_mega", "manectric_mega", "banette_mega", "gardevoir_mega"]
+                    "values": ["dragonite_mega", "gyarados_mega", "raichu_mega_x", "raichu_mega_y", "scizor_mega", "mawile_mega", "greninja_mega", "swampert_mega", "abomasnow_mega", "altaria_mega", "latias_mega", "chesnaught_mega", "starmie_mega", "victreebel_mega", "venusaur_mega", "steelix_mega", "salamence_mega", "gallade_mega", "blaziken_mega", "ampharos_mega", "slowbro_mega", "tyranitar_mega", "lucario_mega", "latios_mega", "charizard_mega_x", "charizard_mega_y", "medicham_mega", "skarmory_mega", "heracross_mega", "falinks_mega", "garchomp_mega", "pidgeot_mega", "blastoise_mega", "sceptile_mega", "delphox_mega", "glalie_mega", "gengar_mega", "aggron_mega", "lopunny_mega", "kangaskhan_mega", "aerodactyl_mega", "sharpedo_mega", "pinsir_mega", "beedrill_mega", "absol_mega", "alakazam_mega", "diancie_mega", "houndoom_mega", "audino_mega", "malamar_mega", "manectric_mega", "banette_mega", "gardevoir_mega", "mewtwo_mega_x", "mewtwo_mega_y", "rayquaza_mega", "kyogre_primal", "groudon_primal", "metagross_mega"]
                 }
             ],
             "exclude": [
@@ -327,7 +378,31 @@
                 },
                 {
                     "filterType": "id",
-                    "values": ["altaria", "annihilape", "araquanid", "chansey", "clodsire", "corsola_galarian", "dusclops", "furret", "jellicent", "kingdra", "medicham", "oranguru", "snorlax", "wobbuffet", "sableye_mega"]
+                    "values": ["altaria", "annihilape", "araquanid", "chansey", "clodsire", "corsola_galarian", "dusclops", "furret", "jellicent", "kingdra", "medicham", "oranguru", "snorlax", "wobbuffet", "sableye_mega", "minior_core", "minior_meteor"]
+                }
+            ]
+        },
+        {
+            "name": "laic2027gbl",
+            "title": "LAIC 2027 Championship Series Cup (GBL)",
+            "include": [
+                {
+                    "filterType": "type",
+                    "values": ["bug", "dark", "dragon", "electric", "fairy", "fighting", "fire", "flying", "ghost", "grass", "ground", "ice", "normal", "poison", "psychic", "rock", "steel", "water"]
+                }
+            ],
+            "exclude": [
+                {
+                    "filterType": "type",
+                    "values": ["dark", "fairy", "fire", "steel"]
+                },
+                {
+                    "filterType": "tag",
+                    "values": ["legendary", "mythical", "ultrabeast", "mega"]
+                },
+                {
+                    "filterType": "id",
+                    "values": ["altaria", "annihilape", "araquanid", "chansey", "clodsire", "corsola_galarian", "dusclops", "furret", "jellicent", "kingdra", "medicham", "oranguru", "snorlax", "wobbuffet"]
                 }
             ]
         },
@@ -363,13 +438,7 @@
             "name": "mega",
             "title": "All Pokemon",
             "include": [],
-            "exclude": [
-                {
-                    "filterType": "id",
-                    "values": ["mewtwo_mega_x", "mewtwo_mega_y", "kyogre_primal", "groudon_primal", "rayquaza_mega"],
-                    "leagues": [1500]
-                }
-            ],
+            "exclude": [],
             "excludeLowPokemon": true,
             "partySize": 3,
             "presetOnly": true
@@ -546,36 +615,6 @@
             "rules": ["No CP limit.", "Mega Evolutions are eligible."]
         },
         {
-            "title": "Mega Color Cup",
-            "cup": "colormega",
-            "cp": 1500,
-            "meta": "colormega",
-            "showCup": true,
-            "showFormat": true,
-            "showMeta": true,
-            "rules": ["Pokemon must be at or below 1, 500 CP to enter.", "Mega-Evolved Pokémon are eligible.", "Only Grass-,  Fire-,  Water-,  Electric-type Pokémon are eligible."]
-        },
-        {
-            "title": "Little Cup",
-            "cup": "little",
-            "cp": 500,
-            "meta": "little",
-            "showCup": true,
-            "showFormat": true,
-            "showMeta": true,
-            "rules": ["Pokémon must be at or below 500 CP to enter.", "Only Pokémon that are able to evolve and have not evolved even once are eligible."]
-        },
-        {
-            "title": "LAIC 2027 Championship Series Cup",
-            "cup": "laic2027",
-            "cp": 1500,
-            "meta": "laic2027",
-            "showCup": true,
-            "showFormat": true,
-            "showMeta": true,
-            "rules": ["Pokemon must be at or below 1, 500 CP to enter.", "Allowed Types: All besides those explicitly prohibited.", "Allowed Categories: Shadow Pokemon,  Mega Evolution and Primal Reversion Pokemon. All Mega Evolution Pokémon are eligible even if they would otherwise be prohibited by a species,  typing,  or category.", "Prohibited Types: Dark,  Fairy,  Fire,  Steel.", "Prohibited Categories: Legendary,  Mythical,  Ultra Beasts.", "Prohibited Pokemon: Altaria,  Annihilape,  Araquanid,  Chansey,  Clodsire,  Corsola (Galarian),  Dusclops,  Furret,  Jellicent,  Kingdra,  Medicham,  Oranguru,  Snorlax,  Wobbuffet,  Mega Sableye."]
-        },
-        {
             "title": "Battle Frontier (Spectral)",
             "cup": "spectral",
             "cp": 1500,
@@ -603,10 +642,10 @@
             "showMeta": true
         },
         {
-            "title": "Devon Trail Cup",
-            "cup": "trail",
+            "title": "Devon Fable Cup",
+            "cup": "fable",
             "cp": 1500,
-            "meta": "trail",
+            "meta": "fable",
             "showCup": true,
             "showFormat": true,
             "showMeta": true
@@ -729,7 +768,7 @@
         }
     ],
     "shadowPokemon": ["bulbasaur", "ivysaur", "venusaur", "venusaur_mega", "charmander", "charmeleon", "charizard", "charizard_mega_x", "charizard_mega_y", "squirtle", "wartortle", "blastoise", "weedle", "kakuna", "beedrill", "beedrill_mega", "rattata", "raticate", "zubat", "golbat", "oddish", "gloom", "vileplume", "venonat", "venomoth", "meowth", "persian", "psyduck", "golduck", "growlithe", "arcanine", "poliwag", "poliwhirl", "poliwrath", "abra", "kadabra", "alakazam", "alakazam_mega", "grimer", "muk", "drowzee", "hypno", "cubone", "marowak", "hitmonchan", "scyther", "electabuzz", "magmar", "magikarp", "gyarados", "gyarados_mega", "lapras", "snorlax", "dratini", "dragonair", "dragonite", "crobat", "mareep", "flaaffy", "ampharos", "ampharos_mega", "bellossom", "politoed", "scizor", "scizor_mega", "houndour", "houndoom", "houndoom_mega", "larvitar", "pupitar", "tyranitar", "tyranitar_mega", "mudkip", "marshtomp", "swampert", "swampert_mega", "seedot", "nuzleaf", "shiftry", "ralts", "kirlia", "gardevoir", "gardevoir_mega", "trapinch", "vibrava", "flygon", "shuppet", "banette", "banette_mega", "duskull", "dusclops", "turtwig", "grotle", "torterra", "electivire", "magmortar", "gallade", "gallade_mega", "dusknoir", "magnemite", "magneton", "magnezone", "bellsprout", "weepinbell", "victreebel", "sandshrew", "sandslash", "porygon", "porygon2", "porygon_z", "wobbuffet", "meowth", "persian", "hitmonlee", "articuno", "sneasel", "weavile", "sableye", "sableye_mega", "zapdos", "moltres", "delibird", "stantler", "absol", "bagon", "shelgon", "salamence", "salamence_mega", "snover", "abomasnow", "abomasnow_mega", "raikou", "vulpix", "ninetales", "exeggcute", "exeggutor", "omanyte", "omastar", "misdreavus", "mismagius", "carvanha", "sharpedo", "sharpedo_mega", "pinsir", "pinsir_mega", "mawile", "mawile_mega", "beldum", "metang", "metagross", "metagross_mega", "entei", "ekans", "arbok", "koffing", "weezing", "nidoran_female", "nidorina", "nidoran_male", "nidorino", "nidoqueen", "nidoking", "machop", "machoke", "machamp", "gligar", "gliscor", "shuckle", "stunky", "skuntank", "suicune", "pineco", "forretress", "mewtwo", "mewtwo_mega_x", "mewtwo_mega_y", "diglett", "dugtrio", "shellder", "cloyster", "slowpoke", "slowbro", "slowking", "aerodactyl", "skarmory", "teddiursa", "ursaring", "hoppip", "skiploom", "jumpluff", "wooper", "quagsire", "swinub", "piloswine", "mamoswine", "nosepass", "probopass", "aron", "lairon", "aggron", "spheal", "sealeo", "walrein", "lileep", "cradily", "anorith", "armaldo", "aipom", "ambipom", "skorupi", "drapion", "poochyena", "mightyena", "murkrow", "honchkrow", "electrike", "manectric", "snubbull", "granbull", "makuhita", "hariyama", "starly", "staravia", "staraptor", "tangela", "tangrowth", "horsea", "seadra", "kingdra", "ho_oh", "bidoof", "bibarel", "cacnea", "cacturne", "lugia", "voltorb", "electrode", "chikorita", "bayleef", "meganium", "cyndaquil", "quilava", "typhlosion", "totodile", "croconaw", "feraligatr", "whismur", "loudred", "exploud", "hippopotas", "hippowdon", "rattata_alolan", "raticate_alolan", "sandshrew_alolan", "sandslash_alolan", "exeggutor_alolan", "sudowoodo", "girafarig", "numel", "camerupt", "latias", "exeggutor_alolan", "marowak_alolan", "geodude", "graveler", "golem", "shinx", "luxio", "luxray", "purrloin", "liepard", "latios", "foongus", "amoonguss", "patrat", "watchog", "ducklett", "swanna", "ursaluna", "diglett_alolan", "dugtrio_alolan", "onix", "steelix", "natu", "xatu", "wailmer", "wailord", "golett", "golurk", "vulpix_alolan", "ninetales_alolan", "spoink", "grumpig", "blitzle", "zebstrika", "joltik", "galvantula", "registeel", "salamence_mega", "aggron_mega", "manectric_mega", "gardevoir_mega", "latios_mega", "latias_mega", "grimer_alolan", "muk_alolan", "phanpy", "donphan", "treecko", "grovyle", "sceptile", "sceptile_mega", "torchic", "combusken", "blaziken", "blaziken_mega", "drifloon", "drifblim", "regice", "regirock", "throh", "sawk", "geodude_alolan", "graveler_alolan", "golem_alolan", "ledyba", "ledian", "hitmontop", "glameow", "purugly", "gible", "gabite", "garchomp", "regigigas", "gastly", "haunter", "gengar", "rhyhorn", "rhydon", "rhyperior", "barboach", "whiscash", "cranidos", "rampardos", "shieldon", "bastiodon", "drilbur", "excadrill", "litwick", "lampent", "chandelure", "sneasel_hisuian", "sneasler", "kyogre", "corphish", "crawdaunt", "snorunt", "glalie", "froslass", "chimchar", "monferno", "infernape", "piplup", "prinplup", "empoleon", "croagunk", "toxicroak", "dwebble", "crustle", "ferroseed", "ferrothorn", "tentacool", "tentacruel", "groudon", "pidgey", "pidgeotto", "pidgeot", "darumaka", "darmanitan_standard", "gothita", "gothorita", "gothitelle", "solosis", "duosion", "reuniclus", "pidove", "tranquill", "unfezant", "cresselia", "archen", "archeops", "tirtouga", "carracosta", "timburr", "gurdurr", "conkeldurr", "weezing_galarian", "heatran", "mankey", "primeape", "annihilape", "caterpie", "metapod", "butterfree", "roggenrola", "boldore", "gigalith", "venipede", "whirlipede", "scolipede", "karrablast", "escavalier", "shelmet", "accelgor", "zigzagoon_galarian", "linoone_galarian", "obstagoon", "palkia", "taillow", "swellow", "snivy", "servine", "serperior", "tepig", "pignite", "emboar", "oshawott", "dewott", "samurott", "trubbish", "garbodor", "bunnelby", "diggersby", "slakoth", "vigoroth", "slaking", "dialga", "inkay", "malamar", "tyrunt", "tyrantrum", "amaura", "aurorus", "giratina_altered", "staryu", "starmie", "fletchling", "fletchinder", "talonflame", "pikipek", "trumbeak", "toucannon", "grubbin", "charjabug", "vikavolt", "qwilfish", "swablu", "altaria", "baltoy", "claydol", "deino", "zweilous", "hydreigon", "tornadus_incarnate", "feebas", "milotic", "yamask", "cofagrigus", "phantump", "trevenant", "darkrai", "thundurus_incarnate", "froakie", "frogadier", "greninja", "chespin", "quilladin", "chesnaught", "fennekin", "braixen", "delphox", "ponyta", "rapidash", "kabuto", "kabutops", "helioptile", "heliolisk", "morellul", "shiinotic", "stufful", "bewear", "dewpider", "araquanid", "landorus_incarnate", "krabby", "kingler", "seel", "dewgong", "hoothoot", "noctowl", "noibat", "noivern", "rookidee", "corvisquire", "corviknight", "reshiram", "axew", "fraxure", "haxorus", "zekrom", "sandygast", "palossand", "wimpod", "golisopod", "fomantis", "lurantis", "pancham", "pangoro"],
-    "greatLeagueIneligible": ["mewtwo", "mewtwo_armored", "giratina_altered", "groudon", "kyogre", "palkia", "dialga", "cobalion", "terrakion", "virizion", "tornadus_therian", "tornadus_therian_xl", "landorus_therian", "reshiram", "zekrom", "kyurem", "genesect_burn", "xerneas", "thundurus_therian", "yveltal", "meloetta_aria", "zacian", "zamazenta", "zacian_hero", "zamazenta_hero", "genesect_douse", "zarude", "hoopa_unbound", "genesect_shock", "tapu_koko", "tapu_lele", "tapu_bulu", "nihilego", "genesect_chill", "solgaleo", "lunala", "keldeo_ordinary", "kyogre_primal", "groudon_primal", "zygarde_complete", "enamorus_therian", "enamorus_incarnate", "dialga_origin", "palkia_origin", "necrozma", "necrozma_dawn_wings", "necrozma_dusk_mane", "marshadow", "kyurem_black", "kyurem_white", "zacian_crowned_sword", "zamazenta_crowned_shield", "eternatus", "sinistcha", "keldeo_resolute"],
+    "greatLeagueIneligible": ["mewtwo", "mewtwo_armored", "giratina_altered", "groudon", "kyogre", "palkia", "dialga", "cobalion", "terrakion", "virizion", "tornadus_therian", "tornadus_therian_xl", "landorus_therian", "reshiram", "zekrom", "kyurem", "genesect_burn", "xerneas", "thundurus_therian", "yveltal", "meloetta_aria", "zacian", "zamazenta", "zacian_hero", "zamazenta_hero", "genesect_douse", "zarude", "hoopa_unbound", "genesect_shock", "tapu_koko", "tapu_lele", "tapu_bulu", "nihilego", "genesect_chill", "solgaleo", "lunala", "keldeo_ordinary", "zygarde_complete", "enamorus_therian", "enamorus_incarnate", "dialga_origin", "palkia_origin", "necrozma", "necrozma_dawn_wings", "necrozma_dusk_mane", "marshadow", "kyurem_black", "kyurem_white", "zacian_crowned_sword", "zamazenta_crowned_shield", "eternatus", "sinistcha", "keldeo_resolute"],
     "pokemon": [
         {
             "dex": 1,
@@ -1213,7 +1252,7 @@
                 "hp": 153
             },
             "types": ["water", "none"],
-            "fastMoves": ["BITE", "WATER_GUN"],
+            "fastMoves": ["BITE", "WATER_GUN", "WATERFALL"],
             "chargedMoves": ["AQUA_JET", "HYDRO_PUMP", "ICE_BEAM"],
             "tags": ["starter", "shadoweligible"],
             "defaultIVs": {
@@ -1242,7 +1281,7 @@
                 "hp": 153
             },
             "types": ["water", "none"],
-            "fastMoves": ["BITE", "WATER_GUN"],
+            "fastMoves": ["BITE", "WATER_GUN", "WATERFALL"],
             "chargedMoves": ["AQUA_JET", "HYDRO_PUMP", "ICE_BEAM"],
             "tags": ["starter", "shadow"],
             "defaultIVs": {
@@ -3208,7 +3247,7 @@
             },
             "types": ["fairy", "none"],
             "fastMoves": ["CHARGE_BEAM", "POUND", "ZEN_HEADBUTT", "CHARM", "FAIRY_WIND"],
-            "chargedMoves": ["DAZZLING_GLEAM", "METEOR_MASH", "MOONBLAST", "PSYCHIC", "SWIFT", "DRAINING_KISS"],
+            "chargedMoves": ["DAZZLING_GLEAM", "METEOR_MASH", "MOONBLAST", "PSYCHIC", "SWIFT", "DRAINING_KISS", "MYSTICAL_FIRE"],
             "defaultIVs": {
                 "cp500": [8, 4, 8, 8],
                 "cp1500": [23, 4, 13, 14],
@@ -3224,6 +3263,35 @@
                 "id": "FAMILY_CLEFAIRY",
                 "parent": "clefairy"
             }
+        },
+        {
+            "dex": 36,
+            "speciesName": "Clefable (Mega)",
+            "speciesId": "clefable_mega",
+            "baseStats": {
+                "atk": 253,
+                "def": 205,
+                "hp": 216
+            },
+            "types": ["fairy", "flying"],
+            "fastMoves": ["CHARGE_BEAM", "POUND", "ZEN_HEADBUTT", "CHARM", "FAIRY_WIND"],
+            "chargedMoves": ["DAZZLING_GLEAM", "METEOR_MASH", "MOONBLAST", "PSYCHIC", "SWIFT", "DRAINING_KISS", "MYSTICAL_FIRE"],
+            "extraChargedMoves": ["MOONBLAST_PLUS"],
+            "defaultIVs": {
+                "cp500": [5, 11, 14, 15],
+                "cp1500": [14.5, 4, 15, 14],
+                "cp2500": [24.5, 4, 13, 11]
+            },
+            "eliteMoves": ["POUND"],
+            "searchPriority": 3,
+            "buddyDistance": 1,
+            "thirdMoveCost": 10000,
+            "released": true,
+            "family": {
+                "id": "FAMILY_CLEFAIRY",
+                "parent": "clefairy"
+            },
+            "tags": ["mega", "supermega"]
         },
         {
             "dex": 37,
@@ -5712,7 +5780,7 @@
             },
             "types": ["rock", "electric"],
             "fastMoves": ["ROCK_THROW", "VOLT_SWITCH"],
-            "chargedMoves": ["ROCK_BLAST", "STONE_EDGE", "THUNDERBOLT"],
+            "chargedMoves": ["ROCK_BLAST", "STONE_EDGE", "THUNDERBOLT", "EARTH_POWER", "ROCK_SLIDE"],
             "tags": ["alolan", "shadoweligible"],
             "defaultIVs": {
                 "cp500": [10, 2, 15, 13],
@@ -5742,7 +5810,7 @@
             },
             "types": ["rock", "electric"],
             "fastMoves": ["ROCK_THROW", "VOLT_SWITCH"],
-            "chargedMoves": ["ROCK_BLAST", "STONE_EDGE", "THUNDERBOLT"],
+            "chargedMoves": ["ROCK_BLAST", "STONE_EDGE", "THUNDERBOLT", "EARTH_POWER", "ROCK_SLIDE"],
             "tags": ["alolan", "shadow"],
             "defaultIVs": {
                 "cp500": [10, 4, 11, 13],
@@ -5826,7 +5894,7 @@
             },
             "types": ["rock", "electric"],
             "fastMoves": ["ROCK_THROW", "VOLT_SWITCH", "ROLLOUT"],
-            "chargedMoves": ["ROCK_BLAST", "STONE_EDGE", "WILD_CHARGE"],
+            "chargedMoves": ["ROCK_BLAST", "STONE_EDGE", "WILD_CHARGE", "BRICK_BREAK", "ROCK_SLIDE"],
             "eliteMoves": ["ROLLOUT"],
             "tags": ["alolan", "shadoweligible"],
             "defaultIVs": {
@@ -5855,7 +5923,7 @@
             },
             "types": ["rock", "electric"],
             "fastMoves": ["ROCK_THROW", "VOLT_SWITCH", "ROLLOUT"],
-            "chargedMoves": ["ROCK_BLAST", "STONE_EDGE", "WILD_CHARGE"],
+            "chargedMoves": ["ROCK_BLAST", "STONE_EDGE", "WILD_CHARGE", "BRICK_BREAK", "ROCK_SLIDE"],
             "eliteMoves": ["ROLLOUT"],
             "tags": ["alolan", "shadow"],
             "defaultIVs": {
@@ -6215,13 +6283,14 @@
             "types": ["water", "psychic"],
             "fastMoves": ["CONFUSION", "WATER_GUN"],
             "chargedMoves": ["ICE_BEAM", "PSYCHIC", "WATER_PULSE", "SURF", "SCALD", "DRAIN_PUNCH"],
+            "extraChargedMoves": ["CHILLING_WATER_PLUS"],
             "eliteMoves": ["SURF"],
             "defaultIVs": {
                 "cp500": [5, 13, 13, 15],
                 "cp1500": [14.5, 7, 14, 14],
                 "cp2500": [24.5, 4, 15, 13]
             },
-            "tags": ["mega", "shadoweligible"],
+            "tags": ["mega", "shadoweligible", "supermega"],
             "buddyDistance": 3,
             "thirdMoveCost": 50000,
             "released": true,
@@ -8665,7 +8734,7 @@
             },
             "types": ["water", "psychic"],
             "fastMoves": ["HIDDEN_POWER_BUG", "HIDDEN_POWER_DARK", "HIDDEN_POWER_DRAGON", "HIDDEN_POWER_ELECTRIC", "HIDDEN_POWER_FIGHTING", "HIDDEN_POWER_FIRE", "HIDDEN_POWER_FLYING", "HIDDEN_POWER_GHOST", "HIDDEN_POWER_GRASS", "HIDDEN_POWER_GROUND", "HIDDEN_POWER_ICE", "HIDDEN_POWER_POISON", "HIDDEN_POWER_PSYCHIC", "HIDDEN_POWER_ROCK", "HIDDEN_POWER_STEEL", "HIDDEN_POWER_WATER", "QUICK_ATTACK", "TACKLE", "WATER_GUN", "PSYWAVE"],
-            "chargedMoves": ["HYDRO_PUMP", "ICE_BEAM", "POWER_GEM", "PSYBEAM", "PSYCHIC", "THUNDER", "SURF", "AQUA_JET"],
+            "chargedMoves": ["HYDRO_PUMP", "ICE_BEAM", "POWER_GEM", "PSYBEAM", "PSYCHIC", "THUNDER", "SURF", "AQUA_JET", "TRIPLE_AXEL"],
             "legacyMoves": ["QUICK_ATTACK"],
             "defaultIVs": {
                 "cp500": [7.5, 4, 10, 8],
@@ -8696,7 +8765,7 @@
             },
             "types": ["water", "psychic"],
             "fastMoves": ["HIDDEN_POWER_BUG", "HIDDEN_POWER_DARK", "HIDDEN_POWER_DRAGON", "HIDDEN_POWER_ELECTRIC", "HIDDEN_POWER_FIGHTING", "HIDDEN_POWER_FIRE", "HIDDEN_POWER_FLYING", "HIDDEN_POWER_GHOST", "HIDDEN_POWER_GRASS", "HIDDEN_POWER_GROUND", "HIDDEN_POWER_ICE", "HIDDEN_POWER_POISON", "HIDDEN_POWER_PSYCHIC", "HIDDEN_POWER_ROCK", "HIDDEN_POWER_STEEL", "HIDDEN_POWER_WATER", "QUICK_ATTACK", "TACKLE", "WATER_GUN", "PSYWAVE"],
-            "chargedMoves": ["HYDRO_PUMP", "ICE_BEAM", "POWER_GEM", "PSYBEAM", "PSYCHIC", "THUNDER", "SURF", "AQUA_JET"],
+            "chargedMoves": ["HYDRO_PUMP", "ICE_BEAM", "POWER_GEM", "PSYBEAM", "PSYCHIC", "THUNDER", "SURF", "AQUA_JET", "TRIPLE_AXEL"],
             "extraChargedMoves": ["LIQUIDATION_PLUS"],
             "legacyMoves": ["QUICK_ATTACK"],
             "defaultIVs": {
@@ -8727,7 +8796,7 @@
             },
             "types": ["water", "psychic"],
             "fastMoves": ["HIDDEN_POWER_BUG", "HIDDEN_POWER_DARK", "HIDDEN_POWER_DRAGON", "HIDDEN_POWER_ELECTRIC", "HIDDEN_POWER_FIGHTING", "HIDDEN_POWER_FIRE", "HIDDEN_POWER_FLYING", "HIDDEN_POWER_GHOST", "HIDDEN_POWER_GRASS", "HIDDEN_POWER_GROUND", "HIDDEN_POWER_ICE", "HIDDEN_POWER_POISON", "HIDDEN_POWER_PSYCHIC", "HIDDEN_POWER_ROCK", "HIDDEN_POWER_STEEL", "HIDDEN_POWER_WATER", "TACKLE", "WATER_GUN", "PSYWAVE"],
-            "chargedMoves": ["HYDRO_PUMP", "ICE_BEAM", "POWER_GEM", "PSYBEAM", "PSYCHIC", "THUNDER", "SURF", "AQUA_JET"],
+            "chargedMoves": ["HYDRO_PUMP", "ICE_BEAM", "POWER_GEM", "PSYBEAM", "PSYCHIC", "THUNDER", "SURF", "AQUA_JET", "TRIPLE_AXEL"],
             "defaultIVs": {
                 "cp500": [7.5, 4, 10, 8],
                 "cp1500": [21.5, 5, 13, 13],
@@ -8893,8 +8962,8 @@
                 "hp": 163
             },
             "types": ["electric", "none"],
-            "fastMoves": ["LOW_KICK", "THUNDER_SHOCK"],
-            "chargedMoves": ["THUNDER", "THUNDER_PUNCH", "THUNDERBOLT"],
+            "fastMoves": ["LOW_KICK", "THUNDER_SHOCK", "KARATE_CHOP"],
+            "chargedMoves": ["THUNDER", "THUNDER_PUNCH", "THUNDERBOLT", "WILD_CHARGE", "CROSS_CHOP"],
             "defaultIVs": {
                 "cp500": [8, 5, 15, 13],
                 "cp1500": [24, 2, 15, 14],
@@ -8922,8 +8991,8 @@
                 "hp": 163
             },
             "types": ["electric", "none"],
-            "fastMoves": ["LOW_KICK", "THUNDER_SHOCK"],
-            "chargedMoves": ["THUNDER", "THUNDER_PUNCH", "THUNDERBOLT"],
+            "fastMoves": ["LOW_KICK", "THUNDER_SHOCK", "KARATE_CHOP"],
+            "chargedMoves": ["THUNDER", "THUNDER_PUNCH", "THUNDERBOLT", "WILD_CHARGE", "CROSS_CHOP"],
             "defaultIVs": {
                 "cp500": [8, 5, 15, 13],
                 "cp1500": [24, 4, 14, 12],
@@ -9604,7 +9673,7 @@
             },
             "types": ["rock", "water"],
             "fastMoves": ["MUD_SHOT", "ROCK_THROW", "WATER_GUN"],
-            "chargedMoves": ["ANCIENT_POWER", "HYDRO_PUMP", "ROCK_BLAST", "ROCK_SLIDE"],
+            "chargedMoves": ["ANCIENT_POWER", "HYDRO_PUMP", "ROCK_BLAST", "ROCK_SLIDE", "SCALD"],
             "defaultIVs": {
                 "cp500": [7, 4, 8, 9],
                 "cp1500": [20, 5, 14, 11],
@@ -9632,7 +9701,7 @@
             },
             "types": ["rock", "water"],
             "fastMoves": ["MUD_SHOT", "ROCK_THROW", "WATER_GUN"],
-            "chargedMoves": ["ANCIENT_POWER", "HYDRO_PUMP", "ROCK_BLAST", "ROCK_SLIDE"],
+            "chargedMoves": ["ANCIENT_POWER", "HYDRO_PUMP", "ROCK_BLAST", "ROCK_SLIDE", "SCALD"],
             "defaultIVs": {
                 "cp500": [7, 4, 8, 9],
                 "cp1500": [20, 5, 14, 11],
@@ -11699,7 +11768,7 @@
                 "hp": 172
             },
             "types": ["electric", "none"],
-            "fastMoves": ["CHARGE_BEAM", "TACKLE"],
+            "fastMoves": ["CHARGE_BEAM", "TACKLE", "THUNDER_SHOCK"],
             "chargedMoves": ["DISCHARGE", "POWER_GEM", "THUNDERBOLT", "TRAILBLAZE"],
             "defaultIVs": {
                 "cp500": [12.5, 4, 12, 15],
@@ -11728,7 +11797,7 @@
                 "hp": 172
             },
             "types": ["electric", "none"],
-            "fastMoves": ["CHARGE_BEAM", "TACKLE"],
+            "fastMoves": ["CHARGE_BEAM", "TACKLE", "THUNDER_SHOCK"],
             "chargedMoves": ["DISCHARGE", "POWER_GEM", "THUNDERBOLT", "TRAILBLAZE"],
             "defaultIVs": {
                 "cp500": [12.5, 4, 12, 15],
@@ -11950,7 +12019,7 @@
                 "hp": 172
             },
             "types": ["rock", "none"],
-            "fastMoves": ["COUNTER", "ROCK_THROW"],
+            "fastMoves": ["COUNTER", "ROCK_THROW", "LOW_KICK"],
             "chargedMoves": ["EARTHQUAKE", "ROCK_SLIDE", "STONE_EDGE", "ROCK_TOMB", "METEOR_BEAM", "TRAILBLAZE"],
             "defaultIVs": {
                 "cp500": [9, 4, 13, 6],
@@ -11978,7 +12047,7 @@
                 "hp": 172
             },
             "types": ["rock", "none"],
-            "fastMoves": ["COUNTER", "ROCK_THROW"],
+            "fastMoves": ["COUNTER", "ROCK_THROW", "LOW_KICK"],
             "chargedMoves": ["EARTHQUAKE", "ROCK_SLIDE", "STONE_EDGE", "ROCK_TOMB", "METEOR_BEAM", "TRAILBLAZE"],
             "defaultIVs": {
                 "cp500": [9, 4, 13, 6],
@@ -17316,7 +17385,7 @@
             },
             "types": ["fighting", "none"],
             "fastMoves": ["BULLET_PUNCH", "COUNTER", "FORCE_PALM"],
-            "chargedMoves": ["CLOSE_COMBAT", "DYNAMIC_PUNCH", "HEAVY_SLAM", "SUPER_POWER", "UPPER_HAND"],
+            "chargedMoves": ["CLOSE_COMBAT", "DYNAMIC_PUNCH", "HEAVY_SLAM", "SUPER_POWER", "UPPER_HAND", "CHILLING_WATER"],
             "defaultIVs": {
                 "cp500": [6.5, 11, 15, 14],
                 "cp1500": [19.5, 4, 15, 14],
@@ -17343,7 +17412,7 @@
             },
             "types": ["fighting", "none"],
             "fastMoves": ["BULLET_PUNCH", "COUNTER", "FORCE_PALM"],
-            "chargedMoves": ["CLOSE_COMBAT", "DYNAMIC_PUNCH", "HEAVY_SLAM", "SUPER_POWER", "UPPER_HAND"],
+            "chargedMoves": ["CLOSE_COMBAT", "DYNAMIC_PUNCH", "HEAVY_SLAM", "SUPER_POWER", "UPPER_HAND", "CHILLING_WATER"],
             "defaultIVs": {
                 "cp500": [6.5, 11, 15, 14],
                 "cp1500": [19.5, 4, 15, 14],
@@ -17524,13 +17593,14 @@
             "types": ["dark", "ghost"],
             "fastMoves": ["FEINT_ATTACK", "SHADOW_CLAW"],
             "chargedMoves": ["FOUL_PLAY", "POWER_GEM", "SHADOW_SNEAK", "DAZZLING_GLEAM", "DRAIN_PUNCH"],
+            "extraChargedMoves": ["NIGHT_SHADE_PLUS"],
             "defaultIVs": {
                 "cp500": [9.5, 7, 15, 14],
                 "cp1500": [29, 4, 13, 15],
                 "cp2500": [50, 15, 15, 15]
             },
             "level25CP": 1158,
-            "tags": ["shadoweligible", "mega"],
+            "tags": ["shadoweligible", "mega", "supermega"],
             "buddyDistance": 5,
             "thirdMoveCost": 75000,
             "released": true
@@ -19716,7 +19786,7 @@
             },
             "types": ["rock", "bug"],
             "fastMoves": ["FURY_CUTTER", "STRUGGLE_BUG"],
-            "chargedMoves": ["CROSS_POISON", "ROCK_BLAST", "WATER_PULSE", "LIQUIDATION"],
+            "chargedMoves": ["CROSS_POISON", "ROCK_BLAST", "WATER_PULSE", "LIQUIDATION", "ROCK_SLIDE"],
             "defaultIVs": {
                 "cp500": [6.5, 11, 14, 13],
                 "cp1500": [19.5, 5, 11, 14],
@@ -19743,7 +19813,7 @@
             },
             "types": ["rock", "bug"],
             "fastMoves": ["FURY_CUTTER", "STRUGGLE_BUG"],
-            "chargedMoves": ["CROSS_POISON", "ROCK_BLAST", "WATER_PULSE", "LIQUIDATION"],
+            "chargedMoves": ["CROSS_POISON", "ROCK_BLAST", "WATER_PULSE", "LIQUIDATION", "ROCK_SLIDE"],
             "defaultIVs": {
                 "cp500": [6.5, 11, 14, 13],
                 "cp1500": [19.5, 5, 11, 14],
@@ -21169,7 +21239,7 @@
             },
             "types": ["rock", "none"],
             "fastMoves": ["ROCK_SMASH", "ROCK_THROW", "LOCK_ON"],
-            "chargedMoves": ["FOCUS_BLAST", "STONE_EDGE", "ZAP_CANNON", "EARTHQUAKE"],
+            "chargedMoves": ["FOCUS_BLAST", "STONE_EDGE", "ZAP_CANNON", "EARTHQUAKE", "METEOR_BEAM"],
             "eliteMoves": ["EARTHQUAKE"],
             "tags": ["legendary", "shadoweligible"],
             "defaultIVs": {
@@ -21193,7 +21263,7 @@
             },
             "types": ["rock", "none"],
             "fastMoves": ["ROCK_SMASH", "ROCK_THROW", "LOCK_ON"],
-            "chargedMoves": ["FOCUS_BLAST", "STONE_EDGE", "ZAP_CANNON", "EARTHQUAKE"],
+            "chargedMoves": ["FOCUS_BLAST", "STONE_EDGE", "ZAP_CANNON", "EARTHQUAKE", "METEOR_BEAM"],
             "eliteMoves": ["EARTHQUAKE"],
             "tags": ["legendary", "shadow"],
             "defaultIVs": {
@@ -21216,7 +21286,7 @@
             },
             "types": ["ice", "none"],
             "fastMoves": ["FROST_BREATH", "ROCK_SMASH", "LOCK_ON"],
-            "chargedMoves": ["BLIZZARD", "EARTHQUAKE", "FOCUS_BLAST", "THUNDER"],
+            "chargedMoves": ["BLIZZARD", "EARTHQUAKE", "FOCUS_BLAST", "THUNDER", "ICE_BEAM"],
             "eliteMoves": ["THUNDER"],
             "tags": ["legendary", "shadoweligible"],
             "defaultIVs": {
@@ -21240,7 +21310,7 @@
             },
             "types": ["ice", "none"],
             "fastMoves": ["FROST_BREATH", "ROCK_SMASH", "LOCK_ON"],
-            "chargedMoves": ["BLIZZARD", "EARTHQUAKE", "FOCUS_BLAST", "THUNDER"],
+            "chargedMoves": ["BLIZZARD", "EARTHQUAKE", "FOCUS_BLAST", "THUNDER", "ICE_BEAM"],
             "eliteMoves": ["THUNDER"],
             "tags": ["legendary", "shadow"],
             "defaultIVs": {
@@ -22360,7 +22430,7 @@
             },
             "types": ["normal", "flying"],
             "fastMoves": ["QUICK_ATTACK", "WING_ATTACK", "GUST", "SAND_ATTACK"],
-            "chargedMoves": ["BRAVE_BIRD", "CLOSE_COMBAT", "HEAT_WAVE", "FLY"],
+            "chargedMoves": ["BRAVE_BIRD", "CLOSE_COMBAT", "HEAT_WAVE", "FLY", "BLAZE_KICK"],
             "eliteMoves": ["GUST"],
             "defaultIVs": {
                 "cp500": [6.5, 11, 15, 14],
@@ -22389,7 +22459,7 @@
             },
             "types": ["fighting", "flying"],
             "fastMoves": ["QUICK_ATTACK", "WING_ATTACK", "GUST", "SAND_ATTACK"],
-            "chargedMoves": ["BRAVE_BIRD", "CLOSE_COMBAT", "HEAT_WAVE", "FLY"],
+            "chargedMoves": ["BRAVE_BIRD", "CLOSE_COMBAT", "HEAT_WAVE", "FLY", "BLAZE_KICK"],
             "extraChargedMoves": ["BRAVE_BIRD_PLUS"],
             "eliteMoves": ["GUST"],
             "defaultIVs": {
@@ -22418,7 +22488,7 @@
             },
             "types": ["normal", "flying"],
             "fastMoves": ["QUICK_ATTACK", "WING_ATTACK", "GUST", "SAND_ATTACK"],
-            "chargedMoves": ["BRAVE_BIRD", "CLOSE_COMBAT", "HEAT_WAVE", "FLY"],
+            "chargedMoves": ["BRAVE_BIRD", "CLOSE_COMBAT", "HEAT_WAVE", "FLY", "BLAZE_KICK"],
             "eliteMoves": ["GUST"],
             "defaultIVs": {
                 "cp500": [6.5, 11, 15, 14],
@@ -25003,7 +25073,7 @@
             },
             "types": ["grass", "ice"],
             "fastMoves": ["POWDER_SNOW", "RAZOR_LEAF", "LEAFAGE"],
-            "chargedMoves": ["BLIZZARD", "ENERGY_BALL", "OUTRAGE", "WEATHER_BALL_ICE", "ICY_WIND"],
+            "chargedMoves": ["BLIZZARD", "ENERGY_BALL", "OUTRAGE", "WEATHER_BALL_ICE", "ICY_WIND", "CHILLING_WATER"],
             "defaultIVs": {
                 "cp500": [8, 4, 13, 15],
                 "cp1500": [23.5, 4, 15, 15],
@@ -25032,7 +25102,7 @@
             },
             "types": ["grass", "ice"],
             "fastMoves": ["POWDER_SNOW", "RAZOR_LEAF", "LEAFAGE"],
-            "chargedMoves": ["BLIZZARD", "ENERGY_BALL", "OUTRAGE", "WEATHER_BALL_ICE", "ICY_WIND"],
+            "chargedMoves": ["BLIZZARD", "ENERGY_BALL", "OUTRAGE", "WEATHER_BALL_ICE", "ICY_WIND", "CHILLING_WATER"],
             "defaultIVs": {
                 "cp500": [5.5, 11, 15, 12],
                 "cp1500": [16, 5, 15, 15],
@@ -25059,7 +25129,7 @@
             },
             "types": ["grass", "ice"],
             "fastMoves": ["POWDER_SNOW", "RAZOR_LEAF", "LEAFAGE"],
-            "chargedMoves": ["BLIZZARD", "ENERGY_BALL", "OUTRAGE", "WEATHER_BALL_ICE", "ICY_WIND"],
+            "chargedMoves": ["BLIZZARD", "ENERGY_BALL", "OUTRAGE", "WEATHER_BALL_ICE", "ICY_WIND", "CHILLING_WATER"],
             "defaultIVs": {
                 "cp500": [8, 4, 13, 15],
                 "cp1500": [23.5, 4, 15, 15],
@@ -25140,7 +25210,8 @@
             },
             "types": ["electric", "steel"],
             "fastMoves": ["CHARGE_BEAM", "SPARK", "VOLT_SWITCH", "METAL_SOUND"],
-            "chargedMoves": ["FLASH_CANNON", "WILD_CHARGE", "ZAP_CANNON", "MIRROR_SHOT"],
+            "chargedMoves": ["FLASH_CANNON", "WILD_CHARGE", "ZAP_CANNON", "MIRROR_SHOT", "MAGNET_BOMB"],
+            "eliteMoves": ["MAGNET_BOMB"],
             "defaultIVs": {
                 "cp500": [6, 4, 10, 15],
                 "cp1500": [17, 6, 15, 14],
@@ -25169,7 +25240,8 @@
             },
             "types": ["electric", "steel"],
             "fastMoves": ["CHARGE_BEAM", "SPARK", "VOLT_SWITCH", "METAL_SOUND"],
-            "chargedMoves": ["FLASH_CANNON", "WILD_CHARGE", "ZAP_CANNON", "MIRROR_SHOT"],
+            "chargedMoves": ["FLASH_CANNON", "WILD_CHARGE", "ZAP_CANNON", "MIRROR_SHOT", "MAGNET_BOMB"],
+            "eliteMoves": ["MAGNET_BOMB"],
             "defaultIVs": {
                 "cp500": [6, 4, 10, 15],
                 "cp1500": [17, 6, 15, 14],
@@ -26628,11 +26700,11 @@
             "chargedMoves": ["ENERGY_BALL", "GRASS_KNOT", "SOLAR_BEAM", "SEED_FLARE"],
             "eliteMoves": ["SEED_FLARE"],
             "defaultIVs": {
-                "cp500": [6, 4, 10, 9],
-                "cp1500": [17, 4, 12, 15],
-                "cp2500": [28.5, 4, 12, 12]
+                "cp500": [5.5, 11, 15, 14],
+                "cp1500": [16.5, 12, 10, 14],
+                "cp2500": [27.5, 12, 11, 12]
             },
-            "tags": ["mythical"],
+            "tags": ["mythical", "untradeable"],
             "buddyDistance": 20,
             "thirdMoveCost": 100000,
             "released": true
@@ -26651,11 +26723,11 @@
             "chargedMoves": ["ENERGY_BALL", "GRASS_KNOT", "SOLAR_BEAM", "SEED_FLARE"],
             "eliteMoves": ["SEED_FLARE"],
             "defaultIVs": {
-                "cp500": [5.5, 4, 4, 14],
-                "cp1500": [15.5, 4, 13, 9],
-                "cp2500": [25.5, 4, 13, 14]
+                "cp500": [5, 14, 13, 14],
+                "cp1500": [15, 10, 14, 10],
+                "cp2500": [24.5, 13, 14, 14]
             },
-            "tags": ["mythical"],
+            "tags": ["mythical", "untradeable"],
             "buddyDistance": 20,
             "thirdMoveCost": 100000,
             "released": true
@@ -30147,8 +30219,8 @@
                 "hp": 179
             },
             "types": ["water", "rock"],
-            "fastMoves": ["WATER_GUN", "ROCK_THROW"],
-            "chargedMoves": ["SURF", "ANCIENT_POWER", "BODY_SLAM", "LIQUIDATION"],
+            "fastMoves": ["WATER_GUN", "ROCK_THROW", "LOW_KICK"],
+            "chargedMoves": ["SURF", "ANCIENT_POWER", "BODY_SLAM", "LIQUIDATION", "ROCK_SLIDE"],
             "defaultIVs": {
                 "cp500": [7.5, 4, 7, 6],
                 "cp1500": [21.5, 4, 8, 15],
@@ -30176,8 +30248,8 @@
                 "hp": 179
             },
             "types": ["water", "rock"],
-            "fastMoves": ["WATER_GUN", "ROCK_THROW"],
-            "chargedMoves": ["SURF", "ANCIENT_POWER", "BODY_SLAM", "LIQUIDATION"],
+            "fastMoves": ["WATER_GUN", "ROCK_THROW", "LOW_KICK"],
+            "chargedMoves": ["SURF", "ANCIENT_POWER", "BODY_SLAM", "LIQUIDATION", "ROCK_SLIDE"],
             "defaultIVs": {
                 "cp500": [7.5, 4, 7, 6],
                 "cp1500": [21.5, 4, 8, 15],
@@ -31767,8 +31839,8 @@
                 "hp": 163
             },
             "types": ["electric", "none"],
-            "fastMoves": ["ACID", "SPARK"],
-            "chargedMoves": ["CRUNCH", "THUNDERBOLT", "DISCHARGE"],
+            "fastMoves": ["ACID", "SPARK", "VOLT_SWITCH"],
+            "chargedMoves": ["CRUNCH", "THUNDERBOLT", "DISCHARGE", "LUNGE", "AQUA_TAIL"],
             "defaultIVs": {
                 "cp500": [11, 4, 15, 11],
                 "cp1500": [35.5, 4, 14, 15],
@@ -31794,7 +31866,7 @@
             },
             "types": ["electric", "none"],
             "fastMoves": ["ACID", "SPARK", "VOLT_SWITCH"],
-            "chargedMoves": ["CRUNCH", "THUNDERBOLT", "ACID_SPRAY", "DRAGON_CLAW", "LIQUIDATION"],
+            "chargedMoves": ["CRUNCH", "THUNDERBOLT", "ACID_SPRAY", "DRAGON_CLAW", "LIQUIDATION", "LUNGE", "PSYCHIC_FANGS"],
             "eliteMoves": ["VOLT_SWITCH"],
             "defaultIVs": {
                 "cp500": [7, 4, 10, 15],
@@ -31996,6 +32068,35 @@
             },
             "level25CP": 2030,
             "tags": ["shadoweligible"]
+        },
+        {
+            "dex": 609,
+            "speciesId": "chandelure_mega",
+            "speciesName": "Chandelure (Mega)",
+            "baseStats": {
+                "atk": 335,
+                "def": 227,
+                "hp": 155
+            },
+            "types": ["ghost", "fire"],
+            "fastMoves": ["HEX", "FIRE_SPIN", "INCINERATE", "ASTONISH"],
+            "chargedMoves": ["ENERGY_BALL", "SHADOW_BALL", "OVERHEAT", "FLAME_CHARGE", "POLTERGEIST"],
+            "eliteMoves": ["POLTERGEIST"],
+            "extraChargedMoves": ["OMINOUS_WIND_PLUS"],
+            "defaultIVs": {
+                "cp500": [4.5, 4, 9, 10],
+                "cp1500": [12.5, 4, 7, 13],
+                "cp2500": [20.5, 4, 13, 14]
+            },
+            "buddyDistance": 5,
+            "thirdMoveCost": 75000,
+            "released": true,
+            "family": {
+                "id": "FAMILY_LITWICK",
+                "parent": "lampent"
+            },
+            "level25CP": 2030,
+            "tags": ["shadoweligible", "mega", "supermega", "include1500", "include2500"]
         },
         {
             "dex": 609,
@@ -32229,7 +32330,7 @@
             },
             "types": ["ice", "none"],
             "fastMoves": ["POWDER_SNOW", "CHARM"],
-            "chargedMoves": ["ICE_PUNCH", "SURF", "PLAY_ROUGH", "LIQUIDATION"],
+            "chargedMoves": ["ICE_PUNCH", "SURF", "PLAY_ROUGH", "LIQUIDATION", "BRICK_BREAK"],
             "defaultIVs": {
                 "cp500": [6, 15, 14, 15],
                 "cp1500": [18, 6, 14, 14],
@@ -34665,7 +34766,7 @@
             },
             "types": ["fire", "normal"],
             "fastMoves": ["FIRE_FANG", "TACKLE", "EMBER", "INCINERATE"],
-            "chargedMoves": ["FLAME_CHARGE", "FLAMETHROWER", "CRUNCH"],
+            "chargedMoves": ["FLAME_CHARGE", "FLAMETHROWER", "CRUNCH", "SWIFT"],
             "defaultIVs": {
                 "cp500": [13.5, 4, 12, 12],
                 "cp1500": [48.5, 7, 15, 15],
@@ -34691,7 +34792,7 @@
             },
             "types": ["fire", "normal"],
             "fastMoves": ["FIRE_FANG", "TAKE_DOWN", "INCINERATE", "EMBER"],
-            "chargedMoves": ["FLAME_CHARGE", "SOLAR_BEAM", "DARK_PULSE", "OVERHEAT"],
+            "chargedMoves": ["FLAME_CHARGE", "SOLAR_BEAM", "DARK_PULSE", "OVERHEAT", "SWIFT"],
             "defaultIVs": {
                 "cp500": [7, 4, 8, 12],
                 "cp1500": [20, 5, 15, 11],
@@ -35671,7 +35772,7 @@
             },
             "types": ["rock", "dragon"],
             "fastMoves": ["DRAGON_TAIL", "TACKLE"],
-            "chargedMoves": ["STOMP", "ANCIENT_POWER", "DRAGON_CLAW", "ROCK_TOMB"],
+            "chargedMoves": ["STOMP", "ANCIENT_POWER", "DRAGON_CLAW", "ROCK_TOMB", "PSYCHIC_FANGS"],
             "defaultIVs": {
                 "cp500": [11.5, 4, 13, 15],
                 "cp1500": [38.5, 4, 15, 15],
@@ -35698,7 +35799,7 @@
             },
             "types": ["rock", "dragon"],
             "fastMoves": ["DRAGON_TAIL", "TACKLE"],
-            "chargedMoves": ["STOMP", "ANCIENT_POWER", "DRAGON_CLAW", "ROCK_TOMB"],
+            "chargedMoves": ["STOMP", "ANCIENT_POWER", "DRAGON_CLAW", "ROCK_TOMB", "PSYCHIC_FANGS"],
             "defaultIVs": {
                 "cp500": [11.5, 4, 13, 15],
                 "cp1500": [38.5, 4, 15, 15],
@@ -36041,7 +36142,7 @@
             "tags": ["hisuian"],
             "buddyDistance": 5,
             "thirdMoveCost": 75000,
-            "released": false,
+            "released": true,
             "family": {
                 "id": "FAMILY_GOOMY",
                 "parent": "goomy",
@@ -36097,7 +36198,7 @@
             "searchPriority": 6,
             "buddyDistance": 5,
             "thirdMoveCost": 75000,
-            "released": false,
+            "released": true,
             "family": {
                 "id": "FAMILY_GOOMY",
                 "parent": "sliggoo"
@@ -36483,7 +36584,7 @@
             },
             "types": ["ice", "none"],
             "fastMoves": ["BITE", "ICE_FANG"],
-            "chargedMoves": ["CRUNCH", "AVALANCHE", "EARTHQUAKE", "BODY_SLAM", "MIRROR_COAT", "ICY_WIND"],
+            "chargedMoves": ["CRUNCH", "AVALANCHE", "EARTHQUAKE", "BODY_SLAM", "MIRROR_COAT", "ICY_WIND", "CHILLING_WATER"],
             "defaultIVs": {
                 "cp500": [6, 5, 13, 15],
                 "cp1500": [17.5, 4, 13, 12],
@@ -38765,7 +38866,7 @@
             },
             "types": ["ghost", "ground"],
             "fastMoves": ["ASTONISH", "MUD_SHOT", "SAND_ATTACK"],
-            "chargedMoves": ["SAND_TOMB", "SHADOW_BALL", "EARTH_POWER", "SCORCHING_SANDS"],
+            "chargedMoves": ["SAND_TOMB", "SHADOW_BALL", "EARTH_POWER", "SCORCHING_SANDS", "CHILLING_WATER"],
             "defaultIVs": {
                 "cp500": [8, 4, 10, 5],
                 "cp1500": [23, 4, 14, 12],
@@ -38793,7 +38894,7 @@
             },
             "types": ["ghost", "ground"],
             "fastMoves": ["ASTONISH", "MUD_SHOT", "SAND_ATTACK"],
-            "chargedMoves": ["SAND_TOMB", "SHADOW_BALL", "EARTH_POWER", "SCORCHING_SANDS"],
+            "chargedMoves": ["SAND_TOMB", "SHADOW_BALL", "EARTH_POWER", "SCORCHING_SANDS", "CHILLING_WATER"],
             "defaultIVs": {
                 "cp500": [8, 4, 10, 5],
                 "cp1500": [23, 4, 14, 12],
@@ -38819,7 +38920,7 @@
                 "hp": 146
             },
             "types": ["water", "none"],
-            "fastMoves": ["COUNTER"],
+            "fastMoves": ["COUNTER", "SOAK"],
             "chargedMoves": ["MIRROR_COAT"],
             "defaultIVs": {
                 "cp500": [14, 5, 14, 15],
@@ -38827,9 +38928,10 @@
                 "cp2500": [50, 15, 15, 15],
                 "cp1500l40": [40, 15, 15, 15]
             },
+            "searchPriority": 4,
             "buddyDistance": 3,
             "thirdMoveCost": 75000,
-            "released": false
+            "released": true
         },
         {
             "dex": 772,
@@ -39238,6 +39340,7 @@
             "dex": 774,
             "speciesName": "Minior (Core)",
             "speciesId": "minior_core",
+            "originalFormId": "minior_core",
             "baseStats": {
                 "atk": 218,
                 "def": 131,
@@ -39254,12 +39357,20 @@
             },
             "buddyDistance": 3,
             "thirdMoveCost": 50000,
-            "released": false
+            "released": true,
+            "formChange": {
+                "type": "set",
+                "trigger": "battle_start",
+                "alternativeFormId": "minior_meteor",
+                "resetOnSwitch": false
+            },
+            "searchPriority": 4
         },
         {
             "dex": 774,
             "speciesName": "Minior (Meteor)",
             "speciesId": "minior_meteor",
+            "originalFormId": "minior_meteor",
             "baseStats": {
                 "atk": 116,
                 "def": 194,
@@ -39270,13 +39381,21 @@
             "chargedMoves": ["POWER_GEM", "ANCIENT_POWER", "ACROBATICS"],
             "defaultIVs": {
                 "cp500": [12.5, 4, 11, 15],
-                "cp1500": [45.5, 4, 14, 13],
+                "cp1500": [44, 5, 14, 13],
                 "cp2500": [50, 15, 15, 15],
                 "cp1500l40": [39.5, 13, 14, 14]
             },
             "buddyDistance": 3,
             "thirdMoveCost": 50000,
-            "released": false
+            "released": false,
+            "formChange": {
+                "type": "set",
+                "trigger": "hp",
+                "amount": 0.5,
+                "alternativeFormId": "minior_core",
+                "resetOnSwitch": false,
+                "animationTime": 5000
+            }
         },
         {
             "dex": 775,
@@ -39440,7 +39559,7 @@
             },
             "types": ["normal", "dragon"],
             "fastMoves": ["DRAGON_BREATH", "EXTRASENSORY"],
-            "chargedMoves": ["OUTRAGE", "DRAGON_PULSE", "FLY", "SWIFT"],
+            "chargedMoves": ["OUTRAGE", "DRAGON_PULSE", "FLY", "SWIFT", "HEAT_WAVE"],
             "defaultIVs": {
                 "cp500": [6.5, 4, 14, 15],
                 "cp1500": [19, 4, 15, 12],
@@ -40998,8 +41117,8 @@
                 "hp": 170
             },
             "types": ["electric", "none"],
-            "fastMoves": ["SPARK", "BITE"],
-            "chargedMoves": ["CRUNCH", "THUNDER"],
+            "fastMoves": ["SPARK", "BITE", "VOLT_SWITCH"],
+            "chargedMoves": ["CRUNCH", "THUNDER", "DIG", "PSYCHIC_FANGS"],
             "defaultIVs": {
                 "cp500": [8.5, 7, 14, 14],
                 "cp1500": [26, 4, 9, 15],
@@ -42306,6 +42425,14 @@
                 "cp500": [9.5, 7, 15, 12],
                 "cp1500": [28.5, 5, 14, 15],
                 "cp2500": [50, 15, 15, 15]
+            },
+            "formChange": {
+                "type": "toggle",
+                "trigger": "charged_move",
+                "moveId": "ANY",
+                "defaultFormId": "morpeko_full_belly",
+                "alternativeFormId": "morpeko_full_belly",
+                "resetOnSwitch": true
             },
             "buddyDistance": 3,
             "thirdMoveCost": 50000,
@@ -44013,7 +44140,7 @@
             },
             "types": ["rock", "none"],
             "fastMoves": ["SMACK_DOWN", "MUD_SHOT"],
-            "chargedMoves": ["ROCK_BLAST", "ROCK_TOMB", "ANCIENT_POWER"],
+            "chargedMoves": ["ROCK_BLAST", "ROCK_TOMB", "ANCIENT_POWER", "DYNAMIC_PUNCH"],
             "defaultIVs": {
                 "cp500": [7, 5, 15, 15],
                 "cp1500": [20.5, 4, 15, 15],
@@ -44326,7 +44453,7 @@
             },
             "buddyDistance": 5,
             "thirdMoveCost": 75000,
-            "released": false,
+            "released": true,
             "family": {
                 "id": "FAMILY_BRAMBLIN",
                 "evolutions": ["brambleghast"]
@@ -44352,7 +44479,7 @@
             },
             "buddyDistance": 5,
             "thirdMoveCost": 75000,
-            "released": false,
+            "released": true,
             "family": {
                 "id": "FAMILY_BRAMBLIN",
                 "parent": "bramblin"
@@ -45045,7 +45172,7 @@
             },
             "types": ["flying", "fighting"],
             "fastMoves": ["WING_ATTACK", "DOUBLE_KICK", "PECK"],
-            "chargedMoves": ["AERIAL_ACE", "BRAVE_BIRD", "UPPER_HAND"],
+            "chargedMoves": ["AERIAL_ACE", "BRAVE_BIRD", "UPPER_HAND", "TRIPLE_AXEL"],
             "defaultIVs": {
                 "cp500": [7, 4, 12, 8],
                 "cp1500": [20, 4, 15, 14],
@@ -45368,12 +45495,14 @@
             },
             "types": ["dark", "steel"],
             "fastMoves": ["SNARL", "METAL_CLAW", "METAL_SOUND", "LOW_KICK"],
-            "chargedMoves": ["DARK_PULSE", "IRON_HEAD", "X_SCISSOR", "FOCUS_BLAST", "FOUL_PLAY"],
+            "chargedMoves": ["DARK_PULSE", "IRON_HEAD", "X_SCISSOR", "FOCUS_BLAST", "FOUL_PLAY", "KOWTOW_CLEAVE"],
+            "eliteMoves": ["KOWTOW_CLEAVE"],
             "defaultIVs": {
                 "cp500": [5.5, 4, 10, 4],
                 "cp1500": [15.5, 4, 10, 11],
                 "cp2500": [25, 7, 15, 15]
             },
+            "nicknames": ["gambit"],
             "searchPriority": 3,
             "buddyDistance": 5,
             "thirdMoveCost": 75000,
@@ -46681,7 +46810,7 @@
             "name": "Bleakwind Storm",
             "abbreviation": "BwS",
             "type": "flying",
-            "power": 60,
+            "power": 70,
             "energy": 45,
             "energyGain": 0,
             "cooldown": 500,
@@ -46831,7 +46960,7 @@
             "name": "Brutal Swing",
             "abbreviation": "BrS",
             "type": "dark",
-            "power": 55,
+            "power": 60,
             "energy": 35,
             "energyGain": 0,
             "cooldown": 500,
@@ -46966,6 +47095,22 @@
             "turns": 1
         },
         {
+            "moveId": "CHILLING_WATER_PLUS",
+            "name": "Chilling Water+",
+            "abbreviation": "CW+",
+            "type": "water",
+            "power": 45,
+            "energy": 40,
+            "energyGain": 0,
+            "cooldown": 500,
+            "buffs": [-1, 0],
+            "buffTarget": "opponent",
+            "buffApplyChance": "1",
+            "archetype": "Debuff",
+            "turns": 1,
+            "isMegaMove": true
+        },
+        {
             "moveId": "CLANGING_SCALES",
             "name": "Clanging Scales",
             "abbreviation": "ClS",
@@ -47038,7 +47183,7 @@
             "name": "Cross Chop",
             "abbreviation": "CrC",
             "type": "fighting",
-            "power": 55,
+            "power": 60,
             "energy": 35,
             "energyGain": 0,
             "cooldown": 500,
@@ -47150,10 +47295,10 @@
             "abbreviation": "Dg",
             "type": "ground",
             "power": 70,
-            "energy": 50,
+            "energy": 45,
             "energyGain": 0,
             "cooldown": 500,
-            "archetype": "High Energy",
+            "archetype": "General",
             "turns": 1
         },
         {
@@ -48016,7 +48161,7 @@
             "moveId": "HEAT_WAVE",
             "name": "Heat Wave",
             "type": "fire",
-            "power": 75,
+            "power": 85,
             "energy": 45,
             "energyGain": 0,
             "cooldown": 500,
@@ -48494,6 +48639,18 @@
             "turns": 2
         },
         {
+            "moveId": "KOWTOW_CLEAVE",
+            "name": "Kowtow Cleave",
+            "abbreviation": "KTC",
+            "type": "dark",
+            "power": 75,
+            "energy": 40,
+            "energyGain": 0,
+            "cooldown": 500,
+            "archetype": "Spam/Bait",
+            "turns": 1
+        },
+        {
             "moveId": "LAST_RESORT",
             "name": "Last Resort",
             "type": "normal",
@@ -48840,6 +48997,22 @@
             "turns": 1
         },
         {
+            "moveId": "MOONBLAST_PLUS",
+            "name": "Moonblast+",
+            "abbreviation": "M+",
+            "type": "fairy",
+            "power": 80,
+            "energy": 50,
+            "energyGain": 0,
+            "cooldown": 500,
+            "buffs": [-1, 0],
+            "buffTarget": "opponent",
+            "buffApplyChance": ".1",
+            "archetype": "Debuff",
+            "turns": 1,
+            "isMegaMove": true
+        },
+        {
             "moveId": "MOONGEIST_BEAM",
             "name": "Moongeist Beam",
             "abbreviation": "MoG",
@@ -48869,8 +49042,8 @@
             "moveId": "MUD_BOMB",
             "name": "Mud Bomb",
             "type": "ground",
-            "power": 65,
-            "energy": 45,
+            "power": 75,
+            "energy": 50,
             "energyGain": 0,
             "cooldown": 500,
             "archetype": "General",
@@ -48955,6 +49128,19 @@
             "turns": 1
         },
         {
+            "moveId": "NIGHT_SHADE_PLUS",
+            "name": "Night Shade+",
+            "abbreviation": "NSh+",
+            "type": "ghost",
+            "power": 55,
+            "energy": 45,
+            "energyGain": 0,
+            "cooldown": 500,
+            "archetype": "General",
+            "turns": 1,
+            "isMegaMove": true
+        },
+        {
             "moveId": "NIGHT_SLASH",
             "name": "Night Slash",
             "type": "dark",
@@ -49026,8 +49212,24 @@
             "buffs": [1, 1],
             "buffTarget": "self",
             "buffApplyChance": ".1",
-            "archetype": "Boost",
+            "archetype": "Boost Spam",
             "turns": 1
+        },
+        {
+            "moveId": "OMINOUS_WIND_PLUS",
+            "name": "Ominous Wind+",
+            "abbreviation": "OW+",
+            "type": "ghost",
+            "power": 50,
+            "energy": 40,
+            "energyGain": 0,
+            "cooldown": 500,
+            "buffs": [1, 1],
+            "buffTarget": "self",
+            "buffApplyChance": ".1",
+            "archetype": "Boost",
+            "turns": 1,
+            "isMegaMove": true
         },
         {
             "moveId": "ORIGIN_PULSE",
@@ -49381,7 +49583,7 @@
             "abbreviation": "Pst",
             "type": "psychic",
             "power": 90,
-            "energy": 45,
+            "energy": 50,
             "energyGain": 0,
             "cooldown": 500,
             "archetype": "General",
@@ -49510,11 +49712,11 @@
             "moveId": "ROCK_SLIDE",
             "name": "Rock Slide",
             "type": "rock",
-            "power": 75,
-            "energy": 45,
+            "power": 70,
+            "energy": 40,
             "energyGain": 0,
             "cooldown": 500,
-            "archetype": "General",
+            "archetype": "Spam/Bait",
             "turns": 1
         },
         {
@@ -49536,7 +49738,7 @@
             "type": "rock",
             "power": 8,
             "energy": 0,
-            "energyGain": 5,
+            "energyGain": 4,
             "cooldown": 1000,
             "archetype": "Heavy Damage",
             "turns": 2
@@ -49609,7 +49811,7 @@
             "name": "Sandsear Storm",
             "abbreviation": "SSt",
             "type": "ground",
-            "power": 60,
+            "power": 70,
             "energy": 45,
             "energyGain": 0,
             "cooldown": 500,
@@ -49941,6 +50143,18 @@
             "turns": 1
         },
         {
+            "moveId": "SOAK",
+            "name": "Soak",
+            "abbreviation": "Sk",
+            "type": "water",
+            "power": 6,
+            "energy": 0,
+            "energyGain": 8,
+            "cooldown": 1000,
+            "archetype": "Multipurpose",
+            "turns": 2
+        },
+        {
             "moveId": "SOLAR_BEAM",
             "name": "Solar Beam",
             "abbreviation": "SoB",
@@ -50180,11 +50394,11 @@
             "name": "Synchronoise",
             "abbreviation": "Sy",
             "type": "psychic",
-            "power": 80,
-            "energy": 50,
+            "power": 65,
+            "energy": 35,
             "energyGain": 0,
             "cooldown": 500,
-            "archetype": "General",
+            "archetype": "Spam/Bait",
             "turns": 1
         },
         {
@@ -50383,13 +50597,13 @@
             "abbreviation": "TAx",
             "type": "ice",
             "power": 60,
-            "energy": 45,
+            "energy": 40,
             "energyGain": 0,
             "cooldown": 500,
             "buffs": [1, 0],
             "buffTarget": "self",
             "buffApplyChance": "1",
-            "archetype": "Boost",
+            "archetype": "Boost Spam",
             "turns": 1
         },
         {
@@ -50626,7 +50840,7 @@
             "abbreviation": "WbS",
             "name": "Wildbolt Storm",
             "type": "electric",
-            "power": 60,
+            "power": 70,
             "energy": 45,
             "energyGain": 0,
             "cooldown": 500,
