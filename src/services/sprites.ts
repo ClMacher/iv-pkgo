@@ -23,7 +23,6 @@ export type SpriteVariant = "icon" | "artwork";
 
 const GO_ASSETS =
   "https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon/Addressable%20Assets";
-const LOCAL_SPRITES = "/sprites";
 const POKEAPI_SPRITES =
   "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon";
 
@@ -330,7 +329,12 @@ function getLocalSprite(pokemon: any, variant: SpriteVariant): string | null {
   if (!pokemon || variant !== "icon") return null;
 
   const speciesId = String(pokemon.speciesId ?? "").replace(/_shadow$/, "");
-  return speciesId ? `${LOCAL_SPRITES}/${speciesId}.webp` : null;
+  // El `base` de Vite se lee aquí y no en una constante del módulo:
+  // `scripts/download-sprites.js` importa este archivo desde Node, donde
+  // `import.meta.env` no existe, y sólo usa la cadena remota.
+  return speciesId
+    ? `${import.meta.env.BASE_URL}sprites/${speciesId}.webp`
+    : null;
 }
 
 /**

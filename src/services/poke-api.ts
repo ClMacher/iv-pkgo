@@ -381,7 +381,8 @@ export async function fetchPrecomputedRanking(
   }
 
   // Try fetch JSON then .json.gz
-  const base = `/precomputed/${speciesId}`;
+  // Con el `base` de Vite: en GitHub Pages la app vive en /iv-pkgo/, no en la raíz.
+  const base = `${import.meta.env.BASE_URL}precomputed/${speciesId}`;
   const leagueKey = league === "master" ? "master" : String(league);
   const urls = [`${base}/${leagueKey}.json`, `${base}/${leagueKey}.json.gz`];
 
