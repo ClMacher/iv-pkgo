@@ -1,12 +1,9 @@
-import { typeColor } from '../../services/type-colors';
-
 /**
  * Icono del tipo elemental. En vez del texto se muestra la imagen del asset de
  * PokeMiners para que el buscador y las tarjetas estén más claros visualmente.
  */
 export default function TypeBadge({ type }: { type: string }) {
     const normalizedType = String(type || '').toLowerCase();
-    const color = typeColor(type);
     const assetMap: Record<string, string> = {
         bug: 'POKEMON_TYPE_BUG.webp',
         dark: 'POKEMON_TYPE_DARK.webp',

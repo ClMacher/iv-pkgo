@@ -1,17 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { League, RankedCombo } from '../../services/iv-math';
 
-export type League = 'great' | 'ultra' | 'master';
-
-export interface RankedCombo {
-    atk: number;
-    def: number;
-    hp: number;
-    cp: number;
-    sum: number;
-    bestLevel: number;
-    statProduct: number;
-    pct: number;
-}
+export type { League, RankedCombo };
 
 interface IvRankingProps {
     lists: Record<League, RankedCombo[]>;

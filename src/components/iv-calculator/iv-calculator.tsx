@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { fetchCpMultipliers, fetchPrecomputedRanking } from '../../services/poke-api';
+import { fetchPrecomputedRanking } from '../../services/poke-api';
+import { bestCpPerLeague, computeCp, cpmForLevel, rankCombosForLevel } from '../../services/iv-math';
+import type { League, RankedCombo } from '../../services/iv-math';
 import IvRanking from '../iv-ranking/iv-ranking';
-import type { League, RankedCombo } from '../iv-ranking/iv-ranking';
 import IvSelector from '../iv-selector/iv-selector';
 import type { IvInputMode } from '../iv-selector/iv-selector';
 
@@ -20,111 +21,6 @@ interface IvCalculatorProps {
     onPinAnalysis?: () => void;
 }
 
-// Tabla CPM estática para los niveles disponibles en Pokémon GO.
-const CPM_TABLE: Record<number, number> = {
-    1: 0.09399999678134918,
-    1.5: 0.1351374313235283,
-    2: 0.16639786958694458,
-    2.5: 0.1926509141921997,
-    3: 0.21573247015476227,
-    3.5: 0.23657265305519104,
-    4: 0.2557200491428375,
-    4.5: 0.27353037893772125,
-    5: 0.29024988412857056,
-    5.5: 0.3060573786497116,
-    6: 0.3210875988006592,
-    6.5: 0.33544503152370453,
-    7: 0.3492126762866974,
-    7.5: 0.362457737326622,
-    8: 0.37523558735847473,
-    8.5: 0.38759241108516856,
-    9: 0.39956727623939514,
-    9.5: 0.4111935495172506,
-    10: 0.4225000143051148,
-    10.5: 0.4329264134104144,
-    11: 0.443107545375824,
-    11.5: 0.4530599538719858,
-    12: 0.46279838681221,
-    12.5: 0.4723360780626535,
-    13: 0.4816849529743195,
-    13.5: 0.4908558102324605,
-    14: 0.4998584389686584,
-    14.5: 0.5087017565965652,
-    15: 0.517393946647644,
-    15.5: 0.5259425118565559,
-    16: 0.5343543291091919,
-    16.5: 0.5426357612013817,
-    17: 0.5507926940917969,
-    17.5: 0.5588305993005633,
-    18: 0.5667545199394226,
-    18.5: 0.574569147080183,
-    19: 0.5822789072990417,
-    19.5: 0.5898879119195044,
-    20: 0.5974000096321106,
-    20.5: 0.6048236563801765,
-    21: 0.6121572852134705,
-    21.5: 0.6194041110575199,
-    22: 0.6265671253204346,
-    22.5: 0.633649181574583,
-    23: 0.6406529545783997,
-    23.5: 0.6475809663534164,
-    24: 0.654435634613037,
-    24.5: 0.6612192690372467,
-    25: 0.667934000492096,
-    25.5: 0.6745819002389908,
-    26: 0.6811649203300476,
-    26.5: 0.6876849085092545,
-    27: 0.6941436529159546,
-    27.5: 0.7005428969860077,
-    28: 0.7068842053413391,
-    28.5: 0.7131690979003906,
-    29: 0.719399094581604,
-    29.5: 0.7255756109952927,
-    30: 0.7317000031471252,
-    30.5: 0.7347410172224045,
-    31: 0.7377694845199585,
-    31.5: 0.740785576403141,
-    32: 0.7437894344329834,
-    32.5: 0.7467812150716782,
-    33: 0.7497610449790955,
-    33.5: 0.7527291029691696,
-    34: 0.7556855082511902,
-    34.5: 0.7586303651332855,
-    35: 0.7615638375282288,
-    35.5: 0.7644860669970512,
-    36: 0.7673971652984619,
-    36.5: 0.7702972739934921,
-    37: 0.7731865048408508,
-    37.5: 0.7760649472475052,
-    38: 0.7789327502250671,
-    38.5: 0.78179006,
-    39: 0.78463697,
-    39.5: 0.78747358,
-    40: 0.7903,
-    40.5: 0.792803968,
-    41: 0.79530001,
-    41.5: 0.797800015,
-    42: 0.8003,
-    42.5: 0.802799995,
-    43: 0.8053,
-    43.5: 0.8078,
-    44: 0.81029999,
-    44.5: 0.812799985,
-    45: 0.81529999,
-    45.5: 0.81779999,
-    46: 0.82029999,
-    46.5: 0.82279999,
-    47: 0.82529999,
-    47.5: 0.82779999,
-    48: 0.83029999,
-    48.5: 0.83279999,
-    49: 0.83529999,
-    49.5: 0.83779999,
-    50: 0.84029999,
-    50.5: 0.84279999,
-    51: 0.84529999,
-};
-
 const EMPTY_RANKINGS: Record<League, RankedCombo[]> = { great: [], ultra: [], master: [] };
 const ASSET_BASE = import.meta.env.BASE_URL;
 
@@ -133,25 +29,6 @@ const LEAGUE_DEFS = [
     { id: 'ultra' as League, label: 'Ultra', icon: `${ASSET_BASE}assets/leagues/pogo_ultra_league.webp`, cap: 2500 },
     { id: 'master' as League, label: 'Master', icon: `${ASSET_BASE}assets/leagues/pogo_master_league.webp`, cap: null },
 ];
-
-/**
- * Fórmula canónica de PC, la misma que usa PvPoke:
- * floor(atk * sqrt(def) * sqrt(hp) * cpm² / 10), con un suelo de 10.
- */
-function computeCpWithCpm(
-    baseAtk: number,
-    baseDef: number,
-    baseHp: number,
-    atkIv: number,
-    defIv: number,
-    hpIv: number,
-    cpm: number,
-) {
-    const cp = Math.floor(
-        ((baseAtk + atkIv) * Math.sqrt(baseDef + defIv) * Math.sqrt(baseHp + hpIv) * cpm ** 2) / 10,
-    );
-    return Math.max(10, cp);
-}
 
 /**
  * Normaliza el ranking que devuelve el servicio, que llega en tres formatos
@@ -199,74 +76,6 @@ function parseFullRanking(data: any): RankedCombo[] {
         .map(({ rank: _rank, ...combo }) => combo);
 }
 
-function rankCombosForLevel(
-    lists: Record<League, RankedCombo[]>,
-    baseAtk: number,
-    baseDef: number,
-    baseHp: number,
-    maxEffectiveLevel: number,
-    hasBestBuddy: boolean,
-): Record<League, RankedCombo[]> {
-    const levels = Object.keys(CPM_TABLE)
-        .map(Number)
-        .filter((lvl) => lvl <= maxEffectiveLevel && (!hasBestBuddy || lvl >= 2))
-        .sort((a, b) => a - b);
-    const rankLeague = (list: RankedCombo[], cap: number | null) => {
-        const ranked = list.flatMap((combo) => {
-            let bestLevel = 0;
-            let bestCp = 0;
-
-            for (const lvl of levels) {
-                const cp = computeCpWithCpm(
-                    baseAtk,
-                    baseDef,
-                    baseHp,
-                    combo.atk,
-                    combo.def,
-                    combo.hp,
-                    CPM_TABLE[lvl],
-                );
-                if (cap === null || cp <= cap) {
-                    bestLevel = lvl;
-                    bestCp = cp;
-                }
-            }
-
-            if (bestLevel === 0) return [];
-
-            const cpm = CPM_TABLE[bestLevel];
-            const attack = (baseAtk + combo.atk) * cpm;
-            const defense = (baseDef + combo.def) * cpm;
-            const hp = Math.floor((baseHp + combo.hp) * cpm);
-            return [{
-                ...combo,
-                cp: bestCp,
-                bestLevel,
-                statProduct: attack * defense * hp,
-            }];
-        });
-
-        ranked.sort((a, b) =>
-            b.statProduct - a.statProduct ||
-            b.cp - a.cp ||
-            b.sum - a.sum ||
-            b.atk - a.atk ||
-            b.def - a.def,
-        );
-        const bestProduct = ranked[0]?.statProduct ?? 0;
-        return ranked.map((combo) => ({
-            ...combo,
-            pct: bestProduct > 0 ? (combo.statProduct / bestProduct) * 100 : 100,
-        }));
-    };
-
-    return {
-        great: rankLeague(lists.great, 1500),
-        ultra: rankLeague(lists.ultra, 2500),
-        master: rankLeague(lists.master, null),
-    };
-}
-
 export default function IvCalculator({ baseStats, pokemon, ivValues, onIvValuesChange, onPinAnalysis }: IvCalculatorProps) {
     const { attack, defense, stamina, level } = ivValues;
     const setAttack = (value: number) => onIvValuesChange({ ...ivValues, attack: value });
@@ -276,12 +85,8 @@ export default function IvCalculator({ baseStats, pokemon, ivValues, onIvValuesC
 
     const [ivInputMode, setIvInputMode] = useState<IvInputMode>('buttons');
     const [isBestBuddy, setIsBestBuddy] = useState(false);
-    const [cp, setCp] = useState<number>(0);
-    const [cpMultipliers, setCpMultipliers] = useState<Record<number, number> | null>(null);
     const [rankingLists, setRankingLists] = useState<Record<League, RankedCombo[]>>(EMPTY_RANKINGS);
 
-    /** Mejor PC alcanzable sin pasarse del tope de cada liga. */
-    const [bestCpByLeague, setBestCpByLeague] = useState<Record<League, number>>({ great: 0, ultra: 0, master: 0 });
     const maxLevel = 50;
     const maxEffectiveLevel = isBestBuddy ? 51 : maxLevel;
     const normalLevel = Math.min(level, maxLevel);
@@ -303,18 +108,24 @@ export default function IvCalculator({ baseStats, pokemon, ivValues, onIvValuesC
         return rankCombosForLevel(rankingLists, baseAtk, baseDef, baseHp, maxEffectiveLevel, isBestBuddy);
     }, [rankingLists, baseAtk, baseDef, baseHp, maxEffectiveLevel, isBestBuddy]);
 
-    // Cargar los CPM exactos de pogoapi.net una sola vez.
-    useEffect(() => {
-        let mounted = true;
-        fetchCpMultipliers()
-            .then((map) => {
-                if (mounted && map && Object.keys(map).length > 0) setCpMultipliers(map);
-            })
-            .catch(() => { });
-        return () => {
-            mounted = false;
-        };
-    }, []);
+    // PC del nivel elegido y mejor PC por liga: se derivan de los IV y el nivel,
+    // sin estado propio.
+    const cp = useMemo(() => {
+        if (baseAtk === undefined || baseDef === undefined || baseHp === undefined) return 0;
+        return computeCp(baseAtk, baseDef, baseHp, attack, defense, stamina, cpmForLevel(effectiveLevel));
+    }, [attack, defense, stamina, effectiveLevel, baseAtk, baseDef, baseHp]);
+
+    const bestCpByLeague = useMemo<Record<League, number>>(() => {
+        if (baseAtk === undefined || baseDef === undefined || baseHp === undefined) {
+            return { great: 0, ultra: 0, master: 0 };
+        }
+        return bestCpPerLeague(
+            { atk: baseAtk, def: baseDef, hp: baseHp },
+            { atk: attack, def: defense, hp: stamina },
+            maxEffectiveLevel,
+            isBestBuddy,
+        );
+    }, [attack, defense, stamina, baseAtk, baseDef, baseHp, maxEffectiveLevel, isBestBuddy]);
 
     // El ranking depende de la especie, no de los IV elegidos: se pide una vez
     // por Pokémon y la posición actual se busca después sobre la lista ya cargada.
@@ -354,39 +165,6 @@ export default function IvCalculator({ baseStats, pokemon, ivValues, onIvValuesC
             cancelado = true;
         };
     }, [speciesId, baseAtk, baseDef, baseHp]);
-
-    // PC del nivel elegido y mejor PC por liga.
-    useEffect(() => {
-        if (baseAtk === undefined || baseDef === undefined || baseHp === undefined) {
-            setCp(0);
-            setBestCpByLeague({ great: 0, ultra: 0, master: 0 });
-            return;
-        }
-
-        // Definido dentro del efecto y no fuera: así la única dependencia real
-        // es `cpMultipliers`, que ya está en la lista.
-        const cpmDe = (lvl: number) => cpMultipliers?.[lvl] ?? CPM_TABLE[lvl] ?? 0.79030001;
-
-        setCp(computeCpWithCpm(baseAtk, baseDef, baseHp, attack, defense, stamina, cpmDe(effectiveLevel)));
-
-        const levels = Object.keys(cpMultipliers ?? CPM_TABLE)
-            .map(Number)
-            .filter((lvl) => lvl <= maxEffectiveLevel && (!isBestBuddy || lvl >= 2))
-            .filter((lvl, index, values) => values.indexOf(lvl) === index)
-            .sort((a, b) => a - b);
-
-        const mejores = { great: 0, ultra: 0, master: 0 };
-        levels.forEach((lvl) => {
-            const simCpm = cpmDe(lvl);
-            if (!simCpm) return;
-            const simCp = computeCpWithCpm(baseAtk, baseDef, baseHp, attack, defense, stamina, simCpm);
-            if (simCp <= 1500 && simCp > mejores.great) mejores.great = simCp;
-            if (simCp <= 2500 && simCp > mejores.ultra) mejores.ultra = simCp;
-            if (simCp > mejores.master) mejores.master = simCp;
-        });
-
-        setBestCpByLeague(mejores);
-    }, [attack, defense, stamina, effectiveLevel, baseAtk, baseDef, baseHp, cpMultipliers, isBestBuddy, maxEffectiveLevel]);
 
     const leagueCards = useMemo(
         () =>

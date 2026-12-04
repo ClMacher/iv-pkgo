@@ -1,5 +1,6 @@
 import gamemaster from "../data/gamemaster.json";
 import { CPM_TABLE } from "../data/cp-multipliers";
+import { computeCp } from "./iv-math";
 
 interface PvPokePokemon {
   dex: number;
@@ -167,22 +168,6 @@ function storageKey(
   return `precalc:${speciesId}:${league}:${normalizedTop}`;
 }
 
-function computeCpWithCpm(
-  baseAtk: number,
-  baseDef: number,
-  baseHp: number,
-  atkIv: number,
-  defIv: number,
-  hpIv: number,
-  cpm: number,
-) {
-  const atk = baseAtk + atkIv;
-  const def = baseDef + defIv;
-  const hp = baseHp + hpIv;
-  const cp = Math.floor((atk * Math.sqrt(def) * Math.sqrt(hp) * cpm ** 2) / 10);
-  return Math.max(10, cp);
-}
-
 function levelsFromMap(cpMap: Record<number, number>) {
   return Object.keys(cpMap)
     .map(Number)
@@ -210,7 +195,7 @@ function binarySearchMaxLevel(
     const mid = Math.floor((lo + hi) / 2);
     const lvl = levels[mid];
     const cpm = cpMap[lvl];
-    const cp = computeCpWithCpm(
+    const cp = computeCp(
       baseAtk,
       baseDef,
       baseHp,
@@ -285,7 +270,7 @@ async function generateOnDemandRanking(
         const defReal = (species.baseStats.def + def) * cpm;
         const hpReal = Math.floor((species.baseStats.hp + hp) * cpm);
         const product = atkReal * defReal * hpReal;
-        const cp = computeCpWithCpm(
+        const cp = computeCp(
           species.baseStats.atk,
           species.baseStats.def,
           species.baseStats.hp,
