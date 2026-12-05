@@ -28,13 +28,16 @@ const POKEAPI_SPRITES =
 
 /**
  * IDs de forma de PokeAPI, para las formas con nombre propio. Generado
- * consultando /api/v2/pokemon: resuelve 150 de las 204 formas del gamemaster,
- * entre ellas las 59 megas —incluidas las que PvPoke trae pero GO aún no ha
- * sacado— y todas las de Alola, Galar e Hisui.
+ * consultando /api/v2/pokemon: tiene todas las megas —incluidas las que PvPoke
+ * trae pero GO aún no ha sacado— y todas las formas de Alola, Galar e Hisui.
  *
  * Las claves van sin el sufijo `_shadow`, que en GO no cambia el aspecto.
- * Las 54 que faltan son variantes de tipo (Arceus, Silvally) donde el arte de
- * GO o la forma base sirven igual.
+ * Faltan a propósito las variantes de tipo (Arceus, Silvally) y las formas que
+ * ya tienen icono en PokeMiners, donde el arte de GO o la forma base sirven.
+ *
+ * Al llegar una forma nueva al gamemaster, sobre todo una mega, hay que
+ * sumarla aquí: si PokeMiners aún no tiene su icono, sin esta entrada no hay
+ * imagen exacta y se ve la forma base.
  */
 const FORM_POKEAPI_IDS: Record<string, number> = {
   abomasnow_mega: 10060,
@@ -53,13 +56,16 @@ const FORM_POKEAPI_IDS: Record<string, number> = {
   blastoise_mega: 10036,
   blaziken_mega: 10050,
   braviary_hisuian: 10240,
+  calyrex_ice_rider: 10193,
   camerupt_mega: 10087,
   castform_rainy: 10014,
   castform_snowy: 10015,
   castform_sunny: 10013,
+  chandelure_mega: 10291,
   charizard_mega_x: 10034,
   charizard_mega_y: 10035,
   chesnaught_mega: 10292,
+  clefable_mega: 10278,
   corsola_galarian: 10173,
   cramorant_gorging: 10183,
   cramorant_gulping: 10182,
@@ -164,6 +170,7 @@ const FORM_POKEAPI_IDS: Record<string, number> = {
   slowking_galarian: 10172,
   slowpoke_galarian: 10164,
   sneasel_hisuian: 10235,
+  staraptor_mega: 10308,
   starmie_mega: 10280,
   steelix_mega: 10072,
   stunfisk_galarian: 10180,
@@ -272,10 +279,16 @@ function pokeApiUrl(id: number, variant: SpriteVariant): string {
  *
  * GO no tiene assets propios para las formas Shadow: se usa el del Pokémon
  * normal y el aura la pinta el componente.
+ *
+ * Con `exactOnly` se omite el último respaldo por dex cuando no es la forma
+ * pedida. Lo usa `scripts/download-sprites.js`: un archivo guardado nunca se
+ * vuelve a pedir, así que guardar la forma base en lugar de una mega nueva la
+ * dejaba mal para siempre, aunque PokeMiners publicara después su icono.
  */
 export function getRemoteSpriteCandidates(
   pokemon: any,
   variant: SpriteVariant = "icon",
+  { exactOnly = false }: { exactOnly?: boolean } = {},
 ): string[] {
   if (!pokemon) return [];
 
@@ -309,7 +322,7 @@ export function getRemoteSpriteCandidates(
   }
   urls.push(...goUrls);
   if (formId) urls.push(pokeApiUrl(formId, variant));
-  urls.push(pokeApiUrl(dex, variant));
+  if (!exactOnly || exactPokeApiId === dex) urls.push(pokeApiUrl(dex, variant));
 
   return [...new Set(urls)];
 }

@@ -140,7 +140,9 @@ async function main() {
   await enParalelo(cola, CONCURRENCY, async ({ id, pokemon }) => {
     // Sólo la variante "icon": el arte grande de 475 px se sigue pidiendo
     // remoto, porque se muestra de a uno y no compensa su peso en el repo.
-    for (const url of getRemoteSpriteCandidates(pokemon, "icon")) {
+    // Sin el respaldo por dex: si la forma no tiene imagen exacta todavía,
+    // queda pendiente y se reintenta, en vez de guardar la forma base.
+    for (const url of getRemoteSpriteCandidates(pokemon, "icon", { exactOnly: true })) {
       const original = await descargar(url);
       if (!original) continue;
 
