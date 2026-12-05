@@ -37,6 +37,43 @@ export const LEAGUE_CAPS: Record<League, number | null> = {
     master: null,
 };
 
+/**
+ * IV mínimo por estadística según cómo se obtuvo el Pokémon. Un Pokémon de
+ * raid, por ejemplo, nunca tiene menos de 10 en ninguna, así que las
+ * combinaciones con un 9 no le sirven de referencia en el ranking.
+ */
+export const IV_FLOOR_OPTIONS = [
+    { value: 0, label: 'Salvaje (sin mínimo)' },
+    { value: 1, label: 'Intercambio: buen amigo (1)' },
+    { value: 2, label: 'Intercambio: gran amigo o purificado (2)' },
+    { value: 3, label: 'Intercambio: ultra amigo (3)' },
+    { value: 4, label: 'Potenciado por el clima (4)' },
+    { value: 5, label: 'Intercambio: mejor amigo (5)' },
+    { value: 10, label: 'Raid, huevo o investigación (10)' },
+    { value: 12, label: 'Suertudo (12)' },
+] as const;
+
+export function meetsIvFloor(ivs: Ivs, floor: number): boolean {
+    return ivs.atk >= floor && ivs.def >= floor && ivs.hp >= floor;
+}
+
+/**
+ * Deja sólo las combinaciones posibles con ese IV mínimo. Se aplica antes de
+ * `rankCombosForLevel`, para que la posición y el % sean relativos a lo que
+ * de verdad puede salir.
+ */
+export function applyIvFloor(
+    lists: Record<League, RankedCombo[]>,
+    floor: number,
+): Record<League, RankedCombo[]> {
+    if (floor <= 0) return lists;
+    return {
+        great: lists.great.filter((combo) => meetsIvFloor(combo, floor)),
+        ultra: lists.ultra.filter((combo) => meetsIvFloor(combo, floor)),
+        master: lists.master.filter((combo) => meetsIvFloor(combo, floor)),
+    };
+}
+
 /** CPM de respaldo si llega un nivel que no está en la tabla. */
 const FALLBACK_CPM = 0.79030001;
 

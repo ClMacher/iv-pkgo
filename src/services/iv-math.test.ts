@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { CPM_TABLE } from '../data/cp-multipliers';
 import {
+    applyIvFloor,
     availableLevels,
     bestCpPerLeague,
+    IV_FLOOR_OPTIONS,
+    meetsIvFloor,
     computeCp,
     cpmForLevel,
     LEAGUE_CAPS,
@@ -172,5 +175,45 @@ describe('rankCombosForLevel', () => {
     it('con mejor compañero usa el nivel 51 en Master', () => {
         const conCompanero = rankAll(DRAGONITE, 51, true);
         expect(conCompanero.master.every((combo) => combo.bestLevel === 51)).toBe(true);
+    });
+});
+
+describe('IV mínimo por origen', () => {
+    it('exige el mínimo en las tres estadísticas', () => {
+        expect(meetsIvFloor({ atk: 10, def: 10, hp: 10 }, 10)).toBe(true);
+        expect(meetsIvFloor({ atk: 15, def: 9, hp: 15 }, 10)).toBe(false);
+        expect(meetsIvFloor({ atk: 0, def: 0, hp: 0 }, 0)).toBe(true);
+    });
+
+    it('deja (16 - mínimo)³ combinaciones en cada liga', () => {
+        const combos = allCombos();
+        for (const { value } of IV_FLOOR_OPTIONS) {
+            const filtradas = applyIvFloor({ great: combos, ultra: combos, master: combos }, value);
+            for (const league of LEAGUES) expect(filtradas[league]).toHaveLength((16 - value) ** 3);
+        }
+    });
+
+    it('sin mínimo devuelve las mismas listas', () => {
+        const combos = allCombos();
+        const lists = { great: combos, ultra: combos, master: combos };
+        expect(applyIvFloor(lists, 0)).toBe(lists);
+    });
+
+    it('la posición y el % se recalculan entre las combinaciones posibles', () => {
+        const combos = allCombos();
+        const raid = rankCombosForLevel(
+            applyIvFloor({ great: combos, ultra: combos, master: combos }, 10),
+            DRAGONITE.atk,
+            DRAGONITE.def,
+            DRAGONITE.hp,
+            50,
+            false,
+        );
+        expect(raid.great).toHaveLength(216);
+        expect(raid.great.every((combo) => meetsIvFloor(combo, 10))).toBe(true);
+        expect(raid.great[0].pct).toBe(100);
+        // El mejor de Great sin mínimo (3/15/14) no puede salir de una raid.
+        expect(raid.great[0]).not.toMatchObject({ atk: 3, def: 15, hp: 14 });
+        expect(Math.min(raid.great[0].atk, raid.great[0].def, raid.great[0].hp)).toBeGreaterThanOrEqual(10);
     });
 });

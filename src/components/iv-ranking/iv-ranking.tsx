@@ -8,6 +8,8 @@ interface IvRankingProps {
     attack: number;
     defense: number;
     stamina: number;
+    /** IV mínimo del origen elegido; las listas ya llegan filtradas. */
+    ivFloor?: number;
     className?: string;
 }
 
@@ -51,7 +53,7 @@ function rankTextClass(rank: number, isCurrent: boolean): string {
  * que pide ancho completo: con el filtro en "Todas" ocupa la pantalla entera, y
  * el resto de la interfaz tiene que seguir cabiendo arriba sin scroll.
  */
-export default function IvRanking({ lists, attack, defense, stamina, className = '' }: IvRankingProps) {
+export default function IvRanking({ lists, attack, defense, stamina, ivFloor = 0, className = '' }: IvRankingProps) {
     const [league, setLeague] = useState<League>('great');
     const [top, setTop] = useState<number | 'all'>(50);
     const [renderLimit, setRenderLimit] = useState(CHUNK);
@@ -135,6 +137,7 @@ export default function IvRanking({ lists, attack, defense, stamina, className =
                     </h3>
                     <span className="hidden text-[11px] tabular-nums text-slate-500 sm:inline">
                         {totalFiltrado.toLocaleString('es-CL')} de {list.length.toLocaleString('es-CL')} combinaciones
+                        {ivFloor > 0 ? ` · IV mínimo ${ivFloor}` : ''}
                     </span>
                 </div>
 
@@ -182,7 +185,11 @@ export default function IvRanking({ lists, attack, defense, stamina, className =
                     className="cursor-pointer rounded-lg border border-amber-400/50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-amber-300 transition hover:bg-amber-400 hover:text-slate-950 disabled:cursor-not-allowed disabled:border-slate-800 disabled:text-slate-600 disabled:hover:bg-transparent"
                     title="Saltar a la combinación seleccionada"
                 >
-                    {myIndex >= 0 ? `Mi IV · #${(myIndex + 1).toLocaleString('es-CL')}` : 'Sin posición'}
+                    {myIndex >= 0
+                        ? `Mi IV · #${(myIndex + 1).toLocaleString('es-CL')}`
+                        : Math.min(attack, defense, stamina) < ivFloor
+                            ? `Mi IV bajo el mínimo de ${ivFloor}`
+                            : 'Sin posición'}
                 </button>
             </div>
 

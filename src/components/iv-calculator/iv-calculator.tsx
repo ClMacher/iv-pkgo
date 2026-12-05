@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { fetchPrecomputedRanking } from '../../services/poke-api';
-import { bestCpPerLeague, computeCp, cpmForLevel, rankCombosForLevel } from '../../services/iv-math';
+import {
+    applyIvFloor,
+    bestCpPerLeague,
+    computeCp,
+    cpmForLevel,
+    IV_FLOOR_OPTIONS,
+    meetsIvFloor,
+    rankCombosForLevel,
+} from '../../services/iv-math';
 import type { League, RankedCombo } from '../../services/iv-math';
 import IvRanking from '../iv-ranking/iv-ranking';
 import IvSelector from '../iv-selector/iv-selector';
@@ -22,6 +30,14 @@ interface IvCalculatorProps {
 }
 
 const EMPTY_RANKINGS: Record<League, RankedCombo[]> = { great: [], ultra: [], master: [] };
+
+/** El origen se suele mantener entre consultas: quien revisa raids, revisa raids. */
+const IV_FLOOR_KEY = 'poke_iv_floor';
+
+function leerIvFloor(): number {
+    const guardado = Number(localStorage.getItem(IV_FLOOR_KEY));
+    return IV_FLOOR_OPTIONS.some((option) => option.value === guardado) ? guardado : 0;
+}
 const ASSET_BASE = import.meta.env.BASE_URL;
 
 const LEAGUE_DEFS = [
@@ -86,6 +102,12 @@ export default function IvCalculator({ baseStats, pokemon, ivValues, onIvValuesC
     const [ivInputMode, setIvInputMode] = useState<IvInputMode>('buttons');
     const [isBestBuddy, setIsBestBuddy] = useState(false);
     const [rankingLists, setRankingLists] = useState<Record<League, RankedCombo[]>>(EMPTY_RANKINGS);
+    const [ivFloor, setIvFloorState] = useState<number>(leerIvFloor);
+
+    const setIvFloor = (value: number) => {
+        setIvFloorState(value);
+        localStorage.setItem(IV_FLOOR_KEY, String(value));
+    };
 
     const maxLevel = 50;
     const maxEffectiveLevel = isBestBuddy ? 51 : maxLevel;
@@ -105,8 +127,19 @@ export default function IvCalculator({ baseStats, pokemon, ivValues, onIvValuesC
 
     const displayRankingLists = useMemo(() => {
         if (baseAtk === undefined || baseDef === undefined || baseHp === undefined) return EMPTY_RANKINGS;
-        return rankCombosForLevel(rankingLists, baseAtk, baseDef, baseHp, maxEffectiveLevel, isBestBuddy);
-    }, [rankingLists, baseAtk, baseDef, baseHp, maxEffectiveLevel, isBestBuddy]);
+        return rankCombosForLevel(
+            applyIvFloor(rankingLists, ivFloor),
+            baseAtk,
+            baseDef,
+            baseHp,
+            maxEffectiveLevel,
+            isBestBuddy,
+        );
+    }, [rankingLists, ivFloor, baseAtk, baseDef, baseHp, maxEffectiveLevel, isBestBuddy]);
+
+    // Un IV por debajo del mínimo no puede salir de ese origen: no tiene posición.
+    const belowFloor = !meetsIvFloor({ atk: attack, def: defense, hp: stamina }, ivFloor);
+    const totalCombos = (16 - ivFloor) ** 3;
 
     // PC del nivel elegido y mejor PC por liga: se derivan de los IV y el nivel,
     // sin estado propio.
@@ -313,6 +346,11 @@ export default function IvCalculator({ baseStats, pokemon, ivValues, onIvValuesC
                                             <p className={`mt-1 font-mono text-2xl font-black tabular-nums ${getRankAccentStyle(rank, exceedsLimit)}`}>
                                                 {rank ? `#${rank.toLocaleString('es-CL')}` : '—'}
                                             </p>
+                                            {belowFloor && (
+                                                <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                                                    Bajo el mínimo de {ivFloor}
+                                                </p>
+                                            )}
                                             <p className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2 border-t border-white/5 pt-1.5 text-[11px] tabular-nums text-slate-400">
                                                 <span className="whitespace-nowrap">
                                                     {bestCp > 10 ? `${bestCp} PC` : '—'}
@@ -333,8 +371,9 @@ export default function IvCalculator({ baseStats, pokemon, ivValues, onIvValuesC
                             </div>
 
                             <p className="text-[10px] leading-relaxed text-slate-600">
-                                La posición ordena las 4096 combinaciones por producto de estadísticas al mejor
-                                nivel de cada liga. «Máx PC» es el tope que alcanza este IV sin pasarse del límite.
+                                La posición ordena las {totalCombos.toLocaleString('es-CL')} combinaciones
+                                {ivFloor > 0 ? ` con IV de ${ivFloor} o más` : ''} por producto de estadísticas al
+                                mejor nivel de cada liga. «Máx PC» es el tope que alcanza este IV sin pasarse del límite.
                             </p>
                         </>
                     )}
@@ -394,6 +433,27 @@ export default function IvCalculator({ baseStats, pokemon, ivValues, onIvValuesC
                             <span>Mejor compañero</span>
                         </label>
                     </div>
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-800/80 pt-3">
+                        <label htmlFor="iv-floor" className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-400">
+                            Origen
+                        </label>
+                        <select
+                            id="iv-floor"
+                            value={ivFloor}
+                            onChange={(event) => setIvFloor(Number(event.target.value))}
+                            className="cursor-pointer rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200 outline-none focus:border-amber-400"
+                            aria-describedby="iv-floor-help"
+                        >
+                            {IV_FLOOR_OPTIONS.map((option) => (
+                                <option key={option.value} value={option.value}>
+                                    {option.label}
+                                </option>
+                            ))}
+                        </select>
+                        <span id="iv-floor-help" className="text-[11px] text-slate-500">
+                            El ranking sólo cuenta los IV que pueden salir de ese origen.
+                        </span>
+                    </div>
                 </div>
 
                 <div className="flex flex-col gap-4">
@@ -435,6 +495,7 @@ export default function IvCalculator({ baseStats, pokemon, ivValues, onIvValuesC
                     attack={attack}
                     defense={defense}
                     stamina={stamina}
+                    ivFloor={ivFloor}
                     className="lg:col-span-2"
                 />
             )}
